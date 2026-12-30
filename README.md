@@ -19,7 +19,7 @@ Your agent gets a `gemini` tool. It hands a whole task to Gemini in Google's own
 You need OpenCode 2.4.3 or newer and the [Antigravity CLI](https://antigravity.google/docs/cli/install). Run `agy` once to sign in, then add the plugin to `~/.config/opencode/opencode.json`:
 
 ```json
-{ "plugins": ["git+https://github.com/MarcinNiemczyk/opencode-antigravity.git#main"] }
+{ "plugins": ["@marcinniemczyk/opencode-antigravity@latest"] }
 ```
 
 Runs use your plan's quota. If you turned on AI credits in Antigravity, a run past your quota can spend them.
@@ -32,7 +32,7 @@ On Google AI Ultra, OpenCode is adding its own Google sign-in ([anomalyco/openco
 {
   "plugins": [
     {
-      "package": "git+https://github.com/MarcinNiemczyk/opencode-antigravity.git#main",
+      "package": "@marcinniemczyk/opencode-antigravity@latest",
       "options": { "model": "gemini-4-carbon", "effort": "medium" }
     }
   ]
@@ -84,7 +84,7 @@ bun test
 bunx tsc --noEmit
 ```
 
-There is no build: OpenCode loads `src/index.ts` directly. Don't add a `build`, `prepare` or `prepack` script, because OpenCode then tries to build the package on install, and that fails. To try a change, point the `plugins` entry at your checkout's absolute path and restart OpenCode. Installs that follow `#main` pick up new commits on their own.
+There is no build: OpenCode loads `src/index.ts` directly. Don't add a `build`, `prepare` or `prepack` script, because installs straight from GitHub then try to build the package, and that fails. To try a change, point the `plugins` entry at your checkout's absolute path and restart OpenCode. A version bump that lands on `main` publishes to npm, and installs that follow `@latest` update on their own.
 
 ## License
 

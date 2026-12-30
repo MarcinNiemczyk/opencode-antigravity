@@ -1,7 +1,6 @@
 {
-  "name": "opencode-antigravity",
-  "version": "0.1.0",
-  "private": true,
+  "name": "@marcinniemczyk/opencode-antigravity",
+  "version": "0.2.0",
   "description": "Hand whole tasks from OpenCode to Gemini in Google's Antigravity CLI, on your Google plan, and get a typed report back",
   "type": "module",
   "license": "MIT",
@@ -12,6 +11,9 @@
     "url": "git+https://github.com/MarcinNiemczyk/opencode-antigravity.git"
   },
   "bugs": "https://github.com/MarcinNiemczyk/opencode-antigravity/issues",
+  "publishConfig": {
+    "access": "public"
+  },
   "exports": {
     ".": "./src/index.ts"
   },

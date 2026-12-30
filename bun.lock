@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "opencode-antigravity",
+      "name": "@marcinniemczyk/opencode-antigravity",
       "devDependencies": {
         "@opencode/plugin": "2.4.3",
         "@types/bun": "latest",
