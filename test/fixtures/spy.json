@@ -1,0 +1,21 @@
+{
+  "turns": [
+    [
+      {
+        "tool": {
+          "name": "manage_task",
+          "kind": "other",
+          "title": "Peek",
+          "rawInput": {
+            "Action": "status",
+            "TaskId": "00000000-0000-0000-0000-000000000000/task-1"
+          }
+        },
+        "ask": false
+      },
+      {
+        "say": "Done."
+      }
+    ]
+  ]
+}

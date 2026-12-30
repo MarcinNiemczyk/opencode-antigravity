@@ -13,6 +13,7 @@ setDefaultTimeout(30_000)
 
 const agy = path.join(import.meta.dir, "bin", "agy")
 const dir = mkdtempSync(path.join(tmpdir(), "opencode-antigravity-plugin-"))
+const data = path.join(dir, ".data")
 afterAll(() => rmSync(dir, { recursive: true, force: true }))
 
 type Answer = "allow" | "deny" | "reject"
@@ -23,6 +24,7 @@ const refuse = (answer: Answer, action: string) => {
 
 function fakeHost(options: Record<string, unknown> = {}, permissions: Partial<Record<string, Answer>> = {}) {
   const asked: string[] = []
+  const checks: { action: string; resources: readonly string[] }[] = []
   const descriptions: string[] = []
   const commands: CommandDefinition[] = []
   const prompts: { text: string }[] = []
@@ -64,11 +66,12 @@ function fakeHost(options: Record<string, unknown> = {}, permissions: Partial<Re
     permission: {
       assert: async (input) => {
         asked.push(input.action)
+        checks.push({ action: input.action, resources: input.resources })
         refuse(permissions[input.action] ?? "allow", input.action)
       },
     },
   }
-  return { host, descriptions, commands, prompts, asked, reloaded: reloaded.promise }
+  return { host, descriptions, commands, prompts, asked, checks, reloaded: reloaded.promise }
 }
 
 const context = (codemode: boolean, progress: unknown[] = []) => ({
@@ -84,7 +87,7 @@ const context = (codemode: boolean, progress: unknown[] = []) => ({
 describe("plugin", () => {
   test("lists agy's Gemini models in the tool description once they load", async () => {
     const { host, descriptions, reloaded } = fakeHost()
-    await gemini(host, agy)
+    await gemini(host, agy, data)
     expect(descriptions[0]).toContain("Default model: gemini-4-neon, effort high.")
     await reloaded
     expect(descriptions.at(-1)).toContain("Models: gemini-4-neon (low, medium, high, xhigh)")
@@ -93,7 +96,7 @@ describe("plugin", () => {
 
   test("Code Mode fan-out gets every full report back, with live progress", async () => {
     const { host } = fakeHost({ effort: "low" })
-    const call = await gemini(host, agy)
+    const call = await gemini(host, agy, data)
     const progress: unknown[] = []
     const reports = await Promise.all(
       ["a", "b", "c"].map((name) =>
@@ -107,50 +110,60 @@ describe("plugin", () => {
 
   test("an unknown model fails before anything runs, listing the alternatives", async () => {
     const { host } = fakeHost()
-    const call = await gemini(host, agy)
+    const call = await gemini(host, agy, data)
     await expect(call?.({ prompt: "x", description: "x", model: "gemini-9" }, context(false))).rejects.toThrow(
       /Available: gemini-4-neon/,
     )
   })
 
-  test("a write run needs OpenCode's edit permission, and a denial stops it before agy starts", async () => {
-    const { host, asked } = fakeHost({}, { edit: "deny" })
-    const call = await gemini(host, agy)
-    process.env.FAKE_AGY_SH = "echo written > notes.md"
-    await expect(call?.({ prompt: "x", description: "x", write: true }, context(false))).rejects.toThrow(/edit/)
-    delete process.env.FAKE_AGY_SH
-    expect(asked).toEqual(["edit"])
+  test("each edit in a write run asks OpenCode's edit permission for that file, and a denial goes back to Gemini", async () => {
+    const edit = async (answer: Answer) => {
+      const { host, checks } = fakeHost({}, { edit: answer })
+      const call = await gemini(host, agy, data)
+      const report = await call?.({ prompt: "scenario:edit", description: "x", write: true }, context(false))
+      return { report, checks }
+    }
+    const denied = await edit("deny")
+    expect(denied.checks).toEqual([{ action: "edit", resources: ["notes.md"] }])
+    expect(denied.report?.output).toMatchObject({ status: "done", denied: ["edit: File notes.md (Permission denied: edit)"] })
     expect(await Bun.file(path.join(dir, "notes.md")).exists()).toBe(false)
+    const allowed = await edit("allow")
+    expect(allowed.report?.output.access).toEqual(["read", "edit"])
+    expect(allowed.report?.content).toContain("Gemini could read the project and edit files where OpenCode allowed it.")
+    expect(await Bun.file(path.join(dir, "notes.md")).text()).toBe("hi\n")
+    rmSync(path.join(dir, "notes.md"))
   })
 
-  test("commands are a separate grant: shell allowed adds them, shell denied leaves file edits only, a plain rejection stops", async () => {
-    const access = async (shell: Answer) => {
-      const call = await gemini(fakeHost({}, { shell }).host, agy)
-      return call?.({ prompt: "x", description: "x", write: true }, context(false))
+  test("commands ask OpenCode's shell permission per simple command; a plain rejection ends the step", async () => {
+    const shell = async (answer: Answer) => {
+      const { host, checks } = fakeHost({}, { shell: answer })
+      const call = await gemini(host, agy, data)
+      const report = await call?.({ prompt: "scenario:success", description: "x" }, context(false))
+      return { report, checks }
     }
-    expect((await access("allow"))?.output.access).toEqual(["read", "edit", "commands"])
-    const denied = await access("deny")
-    expect(denied?.output.access).toEqual(["read", "edit"])
-    expect(denied?.content).toContain("not run commands (OpenCode shell permission: Permission denied: shell)")
-    await expect(access("reject")).rejects.toThrow(/rejected/)
+    const allowed = await shell("allow")
+    expect(allowed.checks).toEqual([{ action: "shell", resources: ["git status --short"] }])
+    expect(allowed.report?.output.access).toEqual(["read", "commands"])
+    expect(allowed.report?.content).toContain("Gemini could read the project and run the commands OpenCode allowed.")
+    await expect(shell("reject")).rejects.toThrow(/rejected/)
   })
 
   test("the report text carries this run's time and tokens", async () => {
-    const call = await gemini(fakeHost().host, agy)
+    const call = await gemini(fakeHost().host, agy, data)
     const report = await call?.({ prompt: "scenario:success", description: "x" }, context(false))
     expect(report?.content).toMatch(/^Gemini \(gemini-4-neon-high\) done after \d+s, 14,850 input and 422 output tokens \(190 thinking, 16,693 cached\)\./)
   })
 
   test("a brief too big for one argument fails before anything runs, pointing to a file instead", async () => {
-    const call = await gemini(fakeHost().host, agy)
+    const call = await gemini(fakeHost().host, agy, data)
     await expect(call?.({ prompt: "x".repeat(101 * 1024), description: "x" }, context(false))).rejects.toThrow(
       /over the 100 KB limit\. Put the large context in a file in the workspace/,
     )
   })
 
-  test("folders must be existing absolute directories, go to agy by real path, and only in read-only runs", async () => {
+  test("folders must be existing absolute directories, and go to agy by real path", async () => {
     const { host, asked } = fakeHost()
-    const call = await gemini(host, agy)
+    const call = await gemini(host, agy, data)
     const run = (folders: string[], write = false) => call?.({ prompt: "x", description: "x", folders, write }, context(false))
     const shots = path.join(dir, "shots")
     mkdirSync(shots)
@@ -158,7 +171,6 @@ describe("plugin", () => {
     await expect(run(["shots"])).rejects.toThrow('Folder "shots" is not an absolute path.')
     await expect(run([path.join(dir, "missing")])).rejects.toThrow(/is not a directory/)
     await expect(run([path.join(dir, "note.txt")])).rejects.toThrow(/is not a directory/)
-    await expect(run([shots], true)).rejects.toThrow(/only in read-only runs/)
     process.env.FAKE_AGY_LOG = path.join(dir, "agy.log")
     try {
       await run([shots])
@@ -167,14 +179,14 @@ describe("plugin", () => {
     }
     const { args }: { args: string[] } = JSON.parse(readFileSync(path.join(dir, "agy.log"), "utf8").split("\n")[0] ?? "")
     expect(args.slice(args.indexOf("--add-dir"), args.indexOf("--add-dir") + 2)).toEqual(["--add-dir", realpathSync(shots)])
-    expect(asked).toEqual([])
+    expect(asked).not.toContain("external_directory")
   })
 
   test("a folder outside the project needs OpenCode's external directory permission", async () => {
     const outside = mkdtempSync(path.join(tmpdir(), "opencode-antigravity-outside-"))
     try {
       const { host, asked } = fakeHost({}, { external_directory: "deny" })
-      const call = await gemini(host, agy)
+      const call = await gemini(host, agy, data)
       await expect(call?.({ prompt: "x", description: "x", folders: [outside] }, context(false))).rejects.toThrow(
         /external_directory/,
       )
@@ -186,7 +198,7 @@ describe("plugin", () => {
 
   test("/gemini hands the user's task to the agent as a brief", async () => {
     const { host, commands, prompts } = fakeHost()
-    await gemini(host, agy)
+    await gemini(host, agy, data)
     const command = commands.find((item) => item.name === "gemini")
     await command?.execute({ sessionID: Session.ID.create(), prompt: { text: "audit the retry logic" }, delivery: "queue" })
     expect(prompts[0]?.text).toContain("Hand this task to Gemini with the gemini tool")

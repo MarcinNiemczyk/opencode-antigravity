@@ -1,0 +1,15 @@
+{
+  "turns": [
+    [
+      {
+        "duplicate": "git status"
+      },
+      {
+        "sleep": 200
+      },
+      {
+        "say": "Done."
+      }
+    ]
+  ]
+}

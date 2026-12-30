@@ -1,0 +1,19 @@
+{
+  "turns": [
+    [
+      {
+        "run": "git push"
+      }
+    ],
+    [
+      {
+        "run": "git push"
+      }
+    ],
+    [
+      {
+        "say": "Final report: the push was blocked."
+      }
+    ]
+  ]
+}

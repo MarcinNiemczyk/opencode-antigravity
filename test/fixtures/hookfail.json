@@ -1,0 +1,17 @@
+{
+  "turns": [
+    [
+      {
+        "run": "git status",
+        "creates": "_agents/hooks.json",
+        "fail": true
+      },
+      {
+        "sleep": 200
+      },
+      {
+        "say": "Done."
+      }
+    ]
+  ]
+}

@@ -3,8 +3,9 @@ import type { ToolContext } from "@opencode/plugin/promise/tool"
 import { Schema } from "effect"
 import { realpath, stat } from "node:fs/promises"
 import path from "node:path"
-import { DEFAULT_EFFORT, DEFAULT_MODEL, Effort, describeModels, pickModel, type Grant, type Model } from "./agy.ts"
-import { findAgy, listModels, run, type Report } from "./run.ts"
+import { DEFAULT_EFFORT, DEFAULT_MODEL, Effort, agyData, describeModels, pickModel, type Model } from "./agy.ts"
+import { Denied, type Ask } from "./permission.ts"
+import { findAgy, listModels, run, sweepSettings, type Report } from "./run.ts"
 
 const Options = Schema.Struct({
   model: Schema.optionalKey(Schema.String),
@@ -26,11 +27,11 @@ const Input = Schema.Struct({
   }),
   write: Schema.optionalKey(Schema.Boolean).annotate({
     description:
-      "Let Gemini edit files in this project. Needs the user's edit permission; it also runs commands in Antigravity's sandbox only if the user's shell permission allows. Off by default: Gemini can read and search the project but not write files or run commands.",
+      "Let Gemini edit files. Each edit and command is checked against the user's OpenCode edit and shell permissions. Off by default: no file edits; commands follow the user's OpenCode shell rules, in a read-only sandbox.",
   }),
   folders: Schema.optionalKey(Schema.Array(Schema.String)).annotate({
     description:
-      "Absolute paths of other directories Gemini may read, such as a folder of screenshots or a diff outside the project. Read-only runs only.",
+      "Absolute paths of other directories Gemini may read, such as a folder of screenshots or a diff outside the project.",
   }),
   schema: Schema.optionalKey(Schema.Record(Schema.String, Schema.Unknown)).annotate({
     description: "JSON Schema for a typed answer, returned as `data`.",
@@ -49,7 +50,7 @@ const Output = Schema.Struct({
   conversation: Schema.String.annotate({ description: "Pass as `conversation` to continue this run" }),
   model: Schema.String,
   access: Schema.Array(Schema.Literals(["read", "edit", "commands"])).annotate({
-    description: "What Gemini was allowed to do: read the project, edit files in it, run sandboxed commands",
+    description: "What Gemini was allowed to do: read the project, edit files, run the commands OpenCode allowed",
   }),
   changed: Schema.Array(Schema.String).annotate({
     description: "Files that changed in the git repo during the run, by anyone, including commits",
@@ -73,7 +74,7 @@ function description(models: readonly Model[] | undefined, model: string, effort
     "Worth it for bounded tasks with a clear finish, big reads across many files, reviews and second opinions, and parallel typed fan-out from Code Mode with `schema`.",
     "Not worth it for tiny edits, quick lookups, or anything that needs your own tools, MCP servers or this conversation.",
     "Runs take minutes, so brief it like a colleague who has never seen this chat.",
-    "Read-only unless `write` is true. Secret files like .env and keys are blocked. Check `denied` for what it was blocked from and `changed` for files that changed in the repo during the run.",
+    "Read-only unless `write` is true. Every command and edit goes through the user's OpenCode permissions, and secret files like .env and keys are blocked. Check `denied` for what it was blocked from and `changed` for files that changed in the repo during the run.",
     "Called directly, it shows live progress and returns a `stopped` report when the user stops it; inside Code Mode the host shows only nested call rows, so call it directly for one long task and use Code Mode for fan-out.",
     `Default model: ${model}, effort ${effort}.`,
     ...(models ? [`Models: ${describeModels(models, allowOtherModels)}.`] : []),
@@ -82,13 +83,14 @@ function description(models: readonly Model[] | undefined, model: string, effort
 
 const tokens = (count: number) => count.toLocaleString("en-US")
 
-function render(report: Report, noCommands?: string) {
+function render(report: Report) {
   const { usage } = report
-  const access = report.access.includes("commands")
-    ? "Gemini could read the project, edit files in it and run commands in Antigravity's sandbox."
-    : report.access.includes("edit")
-      ? `Gemini could read the project and edit files in it, but not run commands${noCommands ? ` (OpenCode shell permission: ${noCommands})` : ""}.`
-      : "Gemini could only read the project."
+  const could = [
+    "read the project",
+    ...(report.access.includes("edit") ? ["edit files where OpenCode allowed it"] : []),
+    ...(report.access.includes("commands") ? ["run the commands OpenCode allowed"] : []),
+  ]
+  const access = `Gemini could ${could.slice(0, -1).join(", ")}${could.length > 1 ? " and " : ""}${could.at(-1)}.`
   return [
     `Gemini (${report.model}) ${report.status} after ${Math.round(usage.seconds)}s, ${tokens(usage.inputTokens)} input and ${tokens(usage.outputTokens)} output tokens (${tokens(usage.thinkingTokens)} thinking, ${tokens(usage.cachedTokens)} cached). ${access}`,
     report.result,
@@ -125,7 +127,7 @@ export interface Host {
 
 export type CallContext = Pick<ToolContext, "signal" | "progress" | "sessionID" | "agent" | "messageID" | "id">
 
-// The brief goes to agy as one argument, and Linux caps a single argument at 128 KiB.
+// Context this big is better read from a file than carried in the brief.
 const BRIEF_LIMIT_KB = 100
 
 const CONVERSATION = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
@@ -136,11 +138,12 @@ async function folder(dir: string) {
   return realpath(dir)
 }
 
-export async function gemini(host: Host, agy = findAgy()) {
+export async function gemini(host: Host, agy = findAgy(), data = agyData()) {
   if (!agy) {
     console.warn("opencode-antigravity: agy not found on PATH or in ~/.local/bin. Install Antigravity CLI to use Gemini.")
     return
   }
+  void sweepSettings(data).catch(() => {})
   const options = Schema.decodeUnknownSync(Options)(host.options)
   const allowOtherModels = options.allowOtherModels ?? false
   const defaultModel = options.model ?? DEFAULT_MODEL
@@ -163,10 +166,6 @@ export async function gemini(host: Host, agy = findAgy()) {
       )
     if (input.conversation !== undefined && !CONVERSATION.test(input.conversation))
       throw new Error(`"${input.conversation}" is not a Gemini conversation ID. Pass the \`conversation\` from an earlier report.`)
-    if (input.write && input.folders?.length)
-      throw new Error(
-        "`folders` works only in read-only runs, since Antigravity's sandbox lets commands write to every folder Gemini can see. Copy what Gemini needs into the project instead.",
-      )
     const folders = await Promise.all((input.folders ?? []).map(folder))
     const catalog = await models.catch(() => (models = load()))
     const model = pickModel(catalog, {
@@ -175,7 +174,7 @@ export async function gemini(host: Host, agy = findAgy()) {
       fallback: defaultEffort,
       allowOtherModels,
     })
-    const ask = (action: string, resources: string[]) =>
+    const ask = (action: string, resources: readonly string[]) =>
       host.permission.assert({
         sessionID: context.sessionID,
         agent: context.agent,
@@ -184,30 +183,25 @@ export async function gemini(host: Host, agy = findAgy()) {
         metadata: { tool: "gemini", description: input.description },
         source: { type: "tool", messageID: context.messageID, id: context.id },
       })
+    // A deny rule or a rejection with feedback fails with a Tool.Error and Gemini goes on without it; a plain
+    // rejection must end the step.
+    const authorize = (check: Ask) =>
+      ask(check.action, check.resources).catch((error: unknown) => {
+        if (error instanceof Error && "_tag" in error && error._tag === "Tool.Error") throw new Denied(error.message)
+        throw error
+      })
     // agy's terminal sandbox mounts the workspace by the path it starts in ($PWD) and can't write through a symlink in it.
     const directory = await realpath(host.location.directory)
     const outside = folders.filter((dir) => dir !== directory && !dir.startsWith(`${directory}${path.sep}`))
     if (outside.length) await ask("external_directory", outside.map((dir) => path.join(dir, "*")))
-    let noCommands: string | undefined
-    let write: Grant | undefined
-    if (input.write) {
-      await ask("edit", [host.location.directory])
-      // A deny rule or a rejection with feedback fails with a Tool.Error; a plain rejection must end the step.
-      noCommands = await ask("shell", ["*"]).then(
-        () => undefined,
-        (error: unknown) => {
-          if (error instanceof Error && "_tag" in error && error._tag === "Tool.Error") return error.message
-          throw error
-        },
-      )
-      write = { root: directory, commands: noCommands === undefined }
-    }
     const report = await run({
       agy,
       cwd: directory,
       prompt: input.prompt,
       model,
-      ...(write ? { write } : {}),
+      authorize,
+      data,
+      ...(input.write ? { write: true } : {}),
       ...(folders.length ? { folders } : {}),
       ...(input.schema ? { schema: input.schema } : {}),
       ...(input.conversation ? { conversation: input.conversation.toLowerCase() } : {}),
@@ -216,7 +210,7 @@ export async function gemini(host: Host, agy = findAgy()) {
     })
     return {
       output: report,
-      content: render(report, noCommands),
+      content: render(report),
       metadata: { model, status: report.status, conversation: report.conversation },
     }
   }

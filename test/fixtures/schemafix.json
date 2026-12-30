@@ -1,0 +1,14 @@
+{
+  "turns": [
+    [
+      {
+        "say": "The bug is in add."
+      }
+    ],
+    [
+      {
+        "say": "{\"bug\":\"add\"}"
+      }
+    ]
+  ]
+}

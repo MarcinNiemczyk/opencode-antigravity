@@ -1,0 +1,21 @@
+{
+  "turns": [
+    [
+      {
+        "tool": {
+          "name": "run_workflow",
+          "kind": "other",
+          "title": "Run workflow"
+        },
+        "ask": false,
+        "open": true
+      },
+      {
+        "sleep": 300
+      },
+      {
+        "say": "Done."
+      }
+    ]
+  ]
+}

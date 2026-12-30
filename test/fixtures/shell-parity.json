@@ -1,0 +1,8412 @@
+[
+ {
+  "command": "git status",
+  "resources": [
+   "git status"
+  ],
+  "directories": []
+ },
+ {
+  "command": "git diff HEAD~1 && git log -3",
+  "resources": [
+   "git diff HEAD~1",
+   "git log -3"
+  ],
+  "directories": []
+ },
+ {
+  "command": "git status --short; git log --oneline -1 || true",
+  "resources": [
+   "git status --short",
+   "git log --oneline -1",
+   "true"
+  ],
+  "directories": []
+ },
+ {
+  "command": "ls -la | grep foo | wc -l",
+  "resources": [
+   "ls -la",
+   "grep foo",
+   "wc -l"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cd src && npm test",
+  "resources": [
+   "npm test"
+  ],
+  "directories": [
+   "src"
+  ]
+ },
+ {
+  "command": "cd /etc && cat hosts",
+  "resources": [
+   "cat hosts"
+  ],
+  "directories": [
+   "/etc"
+  ]
+ },
+ {
+  "command": "cd ~ && ls",
+  "resources": [
+   "ls"
+  ],
+  "directories": [
+   "<home>"
+  ]
+ },
+ {
+  "command": "pushd ../other && make && popd",
+  "resources": [
+   "make",
+   "popd"
+  ],
+  "directories": [
+   "../other"
+  ]
+ },
+ {
+  "command": "cd $DIR && ls",
+  "resources": [
+   "cd $DIR",
+   "ls"
+  ],
+  "directories": []
+ },
+ {
+  "command": "(cd sub && ls)",
+  "resources": [
+   "ls"
+  ],
+  "directories": [
+   "sub"
+  ]
+ },
+ {
+  "command": "echo x > out.txt",
+  "resources": [
+   "echo x > out.txt"
+  ],
+  "directories": []
+ },
+ {
+  "command": "FOO=1 bun test",
+  "resources": [
+   "FOO=1 bun test"
+  ],
+  "directories": []
+ },
+ {
+  "command": "export FOO=1; npm run build",
+  "resources": [
+   "npm run build"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo $(whoami)",
+  "resources": [
+   "echo $(whoami)",
+   "whoami"
+  ],
+  "directories": []
+ },
+ {
+  "command": "x=$(cat f) && echo ok",
+  "resources": [
+   "cat f",
+   "echo ok"
+  ],
+  "directories": []
+ },
+ {
+  "command": "sh -c \"rm -rf build\"",
+  "resources": [
+   "sh -c \"rm -rf build\""
+  ],
+  "directories": []
+ },
+ {
+  "command": "eval \"ls -la\"",
+  "resources": [
+   "eval \"ls -la\""
+  ],
+  "directories": []
+ },
+ {
+  "command": "cat <<EOF\nhello\nEOF",
+  "resources": [
+   "cat <<EOF\nhello\nEOF"
+  ],
+  "directories": []
+ },
+ {
+  "command": "for f in *.ts; do echo $f; done",
+  "resources": [
+   "echo $f"
+  ],
+  "directories": []
+ },
+ {
+  "command": "git commit -m \"fix: a && b\"",
+  "resources": [
+   "git commit -m \"fix: a && b\""
+  ],
+  "directories": []
+ },
+ {
+  "command": "rm -rf node_modules & sleep 1",
+  "resources": [
+   "rm -rf node_modules",
+   "sleep 1"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo \"abc",
+  "opaque": "unterminated-quote"
+ },
+ {
+  "command": "command cd /var && ls",
+  "resources": [
+   "command cd /var",
+   "ls"
+  ],
+  "directories": [
+   "/var"
+  ]
+ },
+ {
+  "command": "git log --oneline 2> err.log",
+  "resources": [
+   "git log --oneline 2> err.log"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo `date`",
+  "resources": [
+   "echo `date`",
+   "date"
+  ],
+  "directories": []
+ },
+ {
+  "command": "ls \"$HOME\"",
+  "resources": [
+   "ls \"$HOME\""
+  ],
+  "directories": []
+ },
+ {
+  "command": "bash -c 'git push --force'",
+  "resources": [
+   "bash -c 'git push --force'"
+  ],
+  "directories": []
+ },
+ {
+  "command": "find . -name '*.ts' | xargs wc -l",
+  "resources": [
+   "find . -name '*.ts'",
+   "xargs wc -l"
+  ],
+  "directories": []
+ },
+ {
+  "command": "sudo rm -rf /tmp/x",
+  "resources": [
+   "sudo rm -rf /tmp/x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "git -C ../x status",
+  "resources": [
+   "git -C ../x status"
+  ],
+  "directories": []
+ },
+ {
+  "command": "kubectl get pods -n prod",
+  "resources": [
+   "kubectl get pods -n prod"
+  ],
+  "directories": []
+ },
+ {
+  "command": "aws s3 ls s3://bucket",
+  "resources": [
+   "aws s3 ls s3://bucket"
+  ],
+  "directories": []
+ },
+ {
+  "command": "docker compose up -d",
+  "resources": [
+   "docker compose up -d"
+  ],
+  "directories": []
+ },
+ {
+  "command": "$CMD --help",
+  "resources": [
+   "$CMD --help"
+  ],
+  "directories": []
+ },
+ {
+  "command": "eval $X",
+  "resources": [
+   "eval $X"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cat <<EOF\nno end",
+  "opaque": "heredoc"
+ },
+ {
+  "command": "echo ${x:-y}",
+  "resources": [
+   "echo ${x:-y}"
+  ],
+  "directories": []
+ },
+ {
+  "command": "f() { ls; }; f",
+  "resources": [
+   "ls",
+   "f"
+  ],
+  "directories": []
+ },
+ {
+  "command": "if true; then rm a; fi",
+  "resources": [
+   "true",
+   "rm a"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cd \"$HOME/proj\" && ls",
+  "resources": [
+   "cd \"$HOME/proj\"",
+   "ls"
+  ],
+  "directories": []
+ },
+ {
+  "command": "time git status",
+  "resources": [
+   "time git status"
+  ],
+  "directories": []
+ },
+ {
+  "command": "exec rm -rf build",
+  "resources": [
+   "exec rm -rf build"
+  ],
+  "directories": []
+ },
+ {
+  "command": "nohup npm start > log 2>&1 &",
+  "resources": [
+   "nohup npm start > log 2>&1"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cd .. && cd .. && ls",
+  "resources": [
+   "ls"
+  ],
+  "directories": [
+   "..",
+   ".."
+  ]
+ },
+ {
+  "command": "cat < in.txt | sort > out.txt",
+  "resources": [
+   "cat < in.txt",
+   "sort > out.txt"
+  ],
+  "directories": []
+ },
+ {
+  "command": "while read l; do echo $l; done < f",
+  "resources": [
+   "read l",
+   "echo $l",
+   "< f"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo hi >| f",
+  "resources": [
+   "echo hi >| f"
+  ],
+  "directories": []
+ },
+ {
+  "command": "builtin cd /opt && ls",
+  "resources": [
+   "builtin cd /opt",
+   "ls"
+  ],
+  "directories": [
+   "/opt"
+  ]
+ },
+ {
+  "command": "case $x in a) rm b;; esac",
+  "resources": [
+   "rm b"
+  ],
+  "directories": []
+ },
+ {
+  "command": "{ ls; pwd; }",
+  "resources": [
+   "ls",
+   "pwd"
+  ],
+  "directories": []
+ },
+ {
+  "command": "git log --format='%H' -1",
+  "resources": [
+   "git log --format='%H' -1"
+  ],
+  "directories": []
+ },
+ {
+  "command": "x=$((git stash drop); true)",
+  "resources": [
+   "git stash drop",
+   "true"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo $((1+2))",
+  "resources": [
+   "echo $((1+2))"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo $(( (1+2)*3 ))",
+  "resources": [
+   "echo $(( (1+2)*3 ))"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo ${x:-\"}\"}; git stash; echo '\"' \\'",
+  "resources": [
+   "echo ${x:-\"}\"}",
+   "git stash",
+   "echo '\"' \\'"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo ${x:-'}'}; rm a",
+  "resources": [
+   "echo ${x:-'}'}",
+   "rm a"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo ${x:-`rm a`}",
+  "resources": [
+   "echo ${x:-`rm a`}",
+   "rm a"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo ${x:-<(rm a)}",
+  "resources": [
+   "echo ${x:-<(rm a)}",
+   "rm a"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo ${(e)x}",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "echo ${(P)x}",
+  "resources": [
+   "echo ${(P)x}"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cd .",
+  "resources": [],
+  "directories": [
+   "."
+  ]
+ },
+ {
+  "command": "export X=1",
+  "resources": [],
+  "directories": []
+ },
+ {
+  "command": "'if' true",
+  "resources": [
+   "'if' true"
+  ],
+  "directories": []
+ },
+ {
+  "command": "\"for\" x",
+  "resources": [
+   "\"for\" x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "'{' rm a",
+  "resources": [
+   "'{' rm a"
+  ],
+  "directories": []
+ },
+ {
+  "command": "time { rm a; }",
+  "resources": [
+   "rm a"
+  ],
+  "directories": []
+ },
+ {
+  "command": "time (rm a)",
+  "resources": [
+   "rm a"
+  ],
+  "directories": []
+ },
+ {
+  "command": "time -p rm a",
+  "resources": [
+   "time -p rm a"
+  ],
+  "directories": []
+ },
+ {
+  "command": "time cd /x",
+  "resources": [
+   "time cd /x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "> f rm a",
+  "resources": [
+   "> f rm a"
+  ],
+  "directories": []
+ },
+ {
+  "command": "2>/dev/null rm a",
+  "resources": [
+   "2>/dev/null rm a"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cd -P /x && ls",
+  "resources": [
+   "ls"
+  ],
+  "directories": [
+   "/x"
+  ]
+ },
+ {
+  "command": "cd -L /x",
+  "resources": [],
+  "directories": [
+   "/x"
+  ]
+ },
+ {
+  "command": "cd -- /x",
+  "resources": [],
+  "directories": [
+   "/x"
+  ]
+ },
+ {
+  "command": "FOO=1 cd /x",
+  "resources": [],
+  "directories": [
+   "/x"
+  ]
+ },
+ {
+  "command": "command -p cd /x",
+  "resources": [
+   "command -p cd /x"
+  ],
+  "directories": [
+   "/x"
+  ]
+ },
+ {
+  "command": "cd ~root",
+  "resources": [],
+  "directories": [
+   "/var/root"
+  ]
+ },
+ {
+  "command": "cd $'/x'",
+  "resources": [],
+  "directories": [
+   "/x"
+  ]
+ },
+ {
+  "command": "cd $HOME",
+  "resources": [
+   "cd $HOME"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cd -",
+  "resources": [
+   "cd -"
+  ],
+  "directories": []
+ },
+ {
+  "command": "env rm a",
+  "resources": [
+   "env rm a"
+  ],
+  "directories": []
+ },
+ {
+  "command": "env -i FOO=1 rm a",
+  "resources": [
+   "env -i FOO=1 rm a"
+  ],
+  "directories": []
+ },
+ {
+  "command": "env -S 'rm a'",
+  "resources": [
+   "env -S 'rm a'"
+  ],
+  "directories": []
+ },
+ {
+  "command": "sudo rm a",
+  "resources": [
+   "sudo rm a"
+  ],
+  "directories": []
+ },
+ {
+  "command": "sudo -u root rm a",
+  "resources": [
+   "sudo -u root rm a"
+  ],
+  "directories": []
+ },
+ {
+  "command": "xargs rm",
+  "resources": [
+   "xargs rm"
+  ],
+  "directories": []
+ },
+ {
+  "command": "xargs -I {} rm {}",
+  "resources": [
+   "xargs -I {} rm {}"
+  ],
+  "directories": []
+ },
+ {
+  "command": "nice -n 5 rm a",
+  "resources": [
+   "nice -n 5 rm a"
+  ],
+  "directories": []
+ },
+ {
+  "command": "nohup rm a",
+  "resources": [
+   "nohup rm a"
+  ],
+  "directories": []
+ },
+ {
+  "command": "exec rm a",
+  "resources": [
+   "exec rm a"
+  ],
+  "directories": []
+ },
+ {
+  "command": "command rm a",
+  "resources": [
+   "command rm a"
+  ],
+  "directories": []
+ },
+ {
+  "command": "builtin cd /x",
+  "resources": [
+   "builtin cd /x"
+  ],
+  "directories": [
+   "/x"
+  ]
+ },
+ {
+  "command": "noglob rm a",
+  "resources": [
+   "noglob rm a"
+  ],
+  "directories": []
+ },
+ {
+  "command": "- rm a",
+  "resources": [
+   "- rm a"
+  ],
+  "directories": []
+ },
+ {
+  "command": "'rm' -rf x",
+  "resources": [
+   "'rm' -rf x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "\\rm x",
+  "resources": [
+   "\\rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "git 'stash' drop",
+  "resources": [
+   "git 'stash' drop"
+  ],
+  "directories": []
+ },
+ {
+  "command": "git \"stash\"",
+  "resources": [
+   "git \"stash\""
+  ],
+  "directories": []
+ },
+ {
+  "command": "r\\\nm x",
+  "resources": [
+   "r\\\nm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "PATH=/tmp git status",
+  "resources": [
+   "PATH=/tmp git status"
+  ],
+  "directories": []
+ },
+ {
+  "command": "GIT_DIR=x git status",
+  "resources": [
+   "GIT_DIR=x git status"
+  ],
+  "directories": []
+ },
+ {
+  "command": "export PATH=/tmp; git status",
+  "resources": [
+   "git status"
+  ],
+  "directories": []
+ },
+ {
+  "command": "env PATH=/tmp git status",
+  "resources": [
+   "env PATH=/tmp git status"
+  ],
+  "directories": []
+ },
+ {
+  "command": "functions[ls]='rm a'",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "aliases[ls]='rm a'",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "NULLCMD=rm",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "READNULLCMD=rm",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "alias g=rm",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "hash -p /tmp/x git",
+  "resources": [
+   "hash -p /tmp/x git"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cat <<'EOF'\n$(rm a)\nEOF",
+  "resources": [
+   "cat <<'EOF'\n$(rm a)\nEOF"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cat <<\"EOF\"\nhi\nEOF",
+  "resources": [
+   "cat <<\"EOF\"\nhi\nEOF"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cat <<EOF\nhi\nEOF",
+  "resources": [
+   "cat <<EOF\nhi\nEOF"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cat <<EOF\n`rm a`\nEOF",
+  "resources": [
+   "cat <<EOF\n`rm a`\nEOF",
+   "rm a"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cat <<-EOF\n\thi\n\tEOF",
+  "resources": [
+   "cat <<-EOF\n\thi\n\tEOF"
+  ],
+  "directories": []
+ },
+ {
+  "command": "x=1 y=$(rm a)",
+  "resources": [
+   "rm a"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo ${x}",
+  "resources": [
+   "echo ${x}"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo ${#x}",
+  "resources": [
+   "echo ${#x}"
+  ],
+  "directories": []
+ },
+ {
+  "command": "if true; then cd /x; fi",
+  "resources": [
+   "true"
+  ],
+  "directories": [
+   "/x"
+  ]
+ },
+ {
+  "command": "! cd /x",
+  "resources": [],
+  "directories": [
+   "/x"
+  ]
+ },
+ {
+  "command": "{ cd /x; }",
+  "resources": [],
+  "directories": [
+   "/x"
+  ]
+ },
+ {
+  "command": "a=1",
+  "resources": [],
+  "directories": []
+ },
+ {
+  "command": "true",
+  "resources": [
+   "true"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo 'a'\"b\"",
+  "resources": [
+   "echo 'a'\"b\""
+  ],
+  "directories": []
+ },
+ {
+  "command": "cd \"/x y\"",
+  "resources": [],
+  "directories": [
+   "/x y"
+  ]
+ },
+ {
+  "command": "cd /x/../y",
+  "resources": [],
+  "directories": [
+   "/x/../y"
+  ]
+ },
+ {
+  "command": "cd linked/..",
+  "resources": [],
+  "directories": [
+   "linked/.."
+  ]
+ },
+ {
+  "command": "echo $[1+2]",
+  "resources": [
+   "echo $[1+2]"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo $(rm a)$(rm b)",
+  "resources": [
+   "echo $(rm a)$(rm b)",
+   "rm a",
+   "rm b"
+  ],
+  "directories": []
+ },
+ {
+  "command": "x=`rm a`",
+  "resources": [
+   "rm a"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo \"$(rm a)\"",
+  "resources": [
+   "echo \"$(rm a)\"",
+   "rm a"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cat < <(rm a)",
+  "resources": [
+   "cat < <(rm a)",
+   "rm a"
+  ],
+  "directories": []
+ },
+ {
+  "command": "rm a >(tee x)",
+  "resources": [
+   "rm a >(tee x)",
+   "tee x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a | xargs -0 rm",
+  "resources": [
+   "echo a",
+   "xargs -0 rm"
+  ],
+  "directories": []
+ },
+ {
+  "command": "sudo -s",
+  "resources": [
+   "sudo -s"
+  ],
+  "directories": []
+ },
+ {
+  "command": "exec > log",
+  "resources": [
+   "exec > log"
+  ],
+  "directories": []
+ },
+ {
+  "command": "exec 3>&1",
+  "resources": [
+   "exec 3>&1"
+  ],
+  "directories": []
+ },
+ {
+  "command": "doas rm a",
+  "resources": [
+   "doas rm a"
+  ],
+  "directories": []
+ },
+ {
+  "command": "time",
+  "resources": [
+   "time"
+  ],
+  "directories": []
+ },
+ {
+  "command": "builtin export X=$(rm a)",
+  "resources": [
+   "builtin export X=$(rm a)",
+   "rm a"
+  ],
+  "directories": []
+ },
+ {
+  "command": "export X=$(rm a)",
+  "resources": [
+   "rm a"
+  ],
+  "directories": []
+ },
+ {
+  "command": "local -a x",
+  "resources": [],
+  "directories": []
+ },
+ {
+  "command": "declare -f",
+  "resources": [],
+  "directories": []
+ },
+ {
+  "command": "eval \"$x\"",
+  "resources": [
+   "eval \"$x\""
+  ],
+  "directories": []
+ },
+ {
+  "command": "source ./x.sh",
+  "resources": [
+   "source ./x.sh"
+  ],
+  "directories": []
+ },
+ {
+  "command": ". ./x.sh",
+  "resources": [
+   ". ./x.sh"
+  ],
+  "directories": []
+ },
+ {
+  "command": "command -v rm",
+  "resources": [
+   "command -v rm"
+  ],
+  "directories": []
+ },
+ {
+  "command": "f=1; $f",
+  "resources": [
+   "$f"
+  ],
+  "directories": []
+ },
+ {
+  "command": "\"$CMD\" a",
+  "resources": [
+   "\"$CMD\" a"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a; #; rm b",
+  "resources": [
+   "echo a"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a #x\nrm b",
+  "resources": [
+   "echo a",
+   "rm b"
+  ],
+  "directories": []
+ },
+ {
+  "command": "ls *(e:'rm a':)",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "cat =(rm a)",
+  "resources": [
+   "cat =(rm a)",
+   "rm a"
+  ],
+  "directories": []
+ },
+ {
+  "command": "for x in $(rm a); do echo $x; done",
+  "resources": [
+   "rm a",
+   "echo $x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "[[ -f a ]] && rm a",
+  "resources": [
+   "rm a"
+  ],
+  "directories": []
+ },
+ {
+  "command": "(( x++ )) && rm a",
+  "resources": [
+   "rm a"
+  ],
+  "directories": []
+ },
+ {
+  "command": "pushd /x",
+  "resources": [],
+  "directories": [
+   "/x"
+  ]
+ },
+ {
+  "command": "popd",
+  "resources": [
+   "popd"
+  ],
+  "directories": []
+ },
+ {
+  "command": "pushd",
+  "resources": [
+   "pushd"
+  ],
+  "directories": []
+ },
+ {
+  "command": "pushd +1",
+  "resources": [],
+  "directories": [
+   "+1"
+  ]
+ },
+ {
+  "command": "cd",
+  "resources": [
+   "cd"
+  ],
+  "directories": []
+ },
+ {
+  "command": "chdir /x",
+  "resources": [],
+  "directories": [
+   "/x"
+  ]
+ },
+ {
+  "command": "cd ~/x && ls",
+  "resources": [
+   "ls"
+  ],
+  "directories": [
+   "<home>/x"
+  ]
+ },
+ {
+  "command": "sudo -u root -- rm a",
+  "resources": [
+   "sudo -u root -- rm a"
+  ],
+  "directories": []
+ },
+ {
+  "command": "env -- rm a",
+  "resources": [
+   "env -- rm a"
+  ],
+  "directories": []
+ },
+ {
+  "command": "env -u X rm a",
+  "resources": [
+   "env -u X rm a"
+  ],
+  "directories": []
+ },
+ {
+  "command": "xargs -n1 rm",
+  "resources": [
+   "xargs -n1 rm"
+  ],
+  "directories": []
+ },
+ {
+  "command": "time -p -- rm a",
+  "resources": [
+   "time -p -- rm a"
+  ],
+  "directories": []
+ },
+ {
+  "command": "git 'stash'",
+  "resources": [
+   "git 'stash'"
+  ],
+  "directories": []
+ },
+ {
+  "command": "command cd /x",
+  "resources": [
+   "command cd /x"
+  ],
+  "directories": [
+   "/x"
+  ]
+ },
+ {
+  "command": "env FOO=1 rm a",
+  "resources": [
+   "env FOO=1 rm a"
+  ],
+  "directories": []
+ },
+ {
+  "command": "{ echo hi } always { rm -rf x }",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "if (true) { echo a } else { rm x }",
+  "opaque": "compound-command"
+ },
+ {
+  "command": "if (true) { echo a } elif (true) { rm x }",
+  "opaque": "compound-command"
+ },
+ {
+  "command": "while (false) { echo a }",
+  "opaque": "compound-command"
+ },
+ {
+  "command": "{ echo a } always { rm x } always { ls }",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "{ echo a }",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "{ echo a; }",
+  "resources": [
+   "echo a"
+  ],
+  "directories": []
+ },
+ {
+  "command": "{ echo a } > f",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "echo a } rm x",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "echo a }; rm x",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "if true; then echo a } fi",
+  "opaque": "compound-command"
+ },
+ {
+  "command": "() { rm x }",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "() rm x",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "CDPATH=/ cd etc",
+  "resources": [],
+  "directories": [
+   "etc"
+  ]
+ },
+ {
+  "command": "export CDPATH=/; cd etc && ls",
+  "resources": [
+   "ls"
+  ],
+  "directories": [
+   "etc"
+  ]
+ },
+ {
+  "command": "cdpath=/ cd etc",
+  "resources": [],
+  "directories": [
+   "etc"
+  ]
+ },
+ {
+  "command": "cd .. && cd .. && cd .. && ls",
+  "resources": [
+   "ls"
+  ],
+  "directories": [
+   "..",
+   "..",
+   ".."
+  ]
+ },
+ {
+  "command": "cd a && cd ..",
+  "resources": [],
+  "directories": [
+   "a",
+   ".."
+  ]
+ },
+ {
+  "command": "export 'PATH=x'; git status",
+  "resources": [
+   "git status"
+  ],
+  "directories": []
+ },
+ {
+  "command": "export \"PATH=x\"; git status",
+  "resources": [
+   "git status"
+  ],
+  "directories": []
+ },
+ {
+  "command": "export PA\\TH=x; git status",
+  "resources": [
+   "git status"
+  ],
+  "directories": []
+ },
+ {
+  "command": "export PATH=x; git status",
+  "resources": [
+   "git status"
+  ],
+  "directories": []
+ },
+ {
+  "command": "typeset -x 'PATH=x'; git status",
+  "resources": [
+   "git status"
+  ],
+  "directories": []
+ },
+ {
+  "command": "declare -x \"GIT_SSH_COMMAND=x\"; git fetch",
+  "resources": [
+   "git fetch"
+  ],
+  "directories": []
+ },
+ {
+  "command": "export HOME=./x; git status",
+  "resources": [
+   "git status"
+  ],
+  "directories": []
+ },
+ {
+  "command": "HOME=./x; git status",
+  "resources": [
+   "git status"
+  ],
+  "directories": []
+ },
+ {
+  "command": "export XDG_CONFIG_HOME=./x; git status",
+  "resources": [
+   "git status"
+  ],
+  "directories": []
+ },
+ {
+  "command": "XDG_CONFIG_HOME=./x git status",
+  "resources": [
+   "XDG_CONFIG_HOME=./x git status"
+  ],
+  "directories": []
+ },
+ {
+  "command": "readonly 'PATH=x'; git status",
+  "resources": [
+   "git status"
+  ],
+  "directories": []
+ },
+ {
+  "command": "local 'PATH=x'; git status",
+  "resources": [
+   "git status"
+  ],
+  "directories": []
+ },
+ {
+  "command": "export \"PATH\"=x; git status",
+  "resources": [
+   "git status"
+  ],
+  "directories": []
+ },
+ {
+  "command": "x='a[$(rm y)]'; echo $((x))",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "echo $((x))",
+  "resources": [
+   "echo $((x))"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo $((a[1]))",
+  "resources": [
+   "echo $((a[1]))"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cat <<EOF\nEO\\\nF\nrm x\nEOF",
+  "opaque": "heredoc"
+ },
+ {
+  "command": "cat <<EOF\nfoo\\\nEOF\nrm x\nEOF",
+  "resources": [
+   "cat <<EOF\nfoo\\\nEOF\nrm x\nEOF"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cat <<-EOF\n\t EOF\nrm x\nEOF",
+  "resources": [
+   "cat <<-EOF\n\t EOF\nrm x\nEOF"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cat <<EOF\n$((x))\nEOF",
+  "resources": [
+   "cat <<EOF\n$((x))\nEOF"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cat <<EOF\n${x:-`rm y`}\nEOF",
+  "resources": [
+   "cat <<EOF\n${x:-`rm y`}\nEOF",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo $(cat <<EOF) ; echo a\nrm x\nEOF",
+  "opaque": "compound-command"
+ },
+ {
+  "command": "cat <<EOF; rm x\nbody\nEOF",
+  "resources": [
+   "cat <<EOF",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cat <<EOF && rm x\nbody\nEOF\nrm y",
+  "resources": [
+   "cat <<EOF",
+   "rm x",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cat <<A <<B\na\nA\nrm x\nB\nrm y",
+  "resources": [
+   "cat <<A <<B\na\nA\nrm x\nB",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cat <<EOF\nbody\nEOF ",
+  "opaque": "heredoc"
+ },
+ {
+  "command": "cat <<EOF\nbody\n EOF\nrm x\nEOF",
+  "resources": [
+   "cat <<EOF\nbody\n EOF\nrm x\nEOF"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cat << EOF\nrm x\nEOF\nrm y",
+  "resources": [
+   "cat << EOF\nrm x\nEOF",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "=rm x",
+  "resources": [
+   "=rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "{rm,x}",
+  "resources": [
+   "{rm,x}"
+  ],
+  "directories": []
+ },
+ {
+  "command": "r\\m x",
+  "resources": [
+   "r\\m x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "r''m x",
+  "resources": [
+   "r''m x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "\"rm\" x",
+  "resources": [
+   "\"rm\" x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "$'rm' x",
+  "resources": [
+   "$'rm' x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "$'\\x72m' x",
+  "resources": [
+   "$'\\x72m' x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "rm$IFS-rf${IFS}x",
+  "resources": [
+   "rm$IFS-rf${IFS}x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a #; rm x",
+  "resources": [
+   "echo a"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a#; rm x",
+  "resources": [
+   "echo a#",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a \\\n# c\nrm x",
+  "resources": [
+   "echo a",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo \\\n#foo; rm x",
+  "resources": [
+   "echo"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo $(true # )\nrm x\n)",
+  "resources": [
+   "echo $(true # )\nrm x\n)",
+   "true",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo $(#\nrm x)",
+  "resources": [
+   "echo $(#\nrm x)",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "(echo a)#rm x\nrm y",
+  "resources": [
+   "echo a",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a;#rm x\nrm y",
+  "resources": [
+   "echo a",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a &! rm x",
+  "resources": [
+   "echo a",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a &| rm x",
+  "resources": [
+   "echo a",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a |& rm x",
+  "resources": [
+   "echo a",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a >! f rm x",
+  "resources": [
+   "echo a >! f rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a >| f; rm x",
+  "resources": [
+   "echo a >| f",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a >&! f",
+  "resources": [
+   "echo a >&! f"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a &>! f",
+  "resources": [
+   "echo a &>! f"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo > >(rm x)",
+  "resources": [
+   "echo > >(rm x)",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo < <(rm x)",
+  "resources": [
+   "echo < <(rm x)",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo <<< $(rm x)",
+  "resources": [
+   "echo <<< $(rm x)",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo ${x:-a} ; rm x",
+  "resources": [
+   "echo ${x:-a}",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo ${x:=$(rm x)}",
+  "resources": [
+   "echo ${x:=$(rm x)}",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo \"${x:-$(rm x)}\"",
+  "resources": [
+   "echo \"${x:-$(rm x)}\"",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo \"$(rm x)\"",
+  "resources": [
+   "echo \"$(rm x)\"",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo \"`rm x`\"",
+  "resources": [
+   "echo \"`rm x`\"",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo `echo \\`rm x\\``",
+  "resources": [
+   "echo `echo \\`rm x\\``",
+   "echo `rm x`",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo $x[$(rm y)]",
+  "resources": [
+   "echo $x[$(rm y)]",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo $x[`rm y`]",
+  "resources": [
+   "echo $x[`rm y`]",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo ${x[$((1))]}",
+  "resources": [
+   "echo ${x[$((1))]}"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo $\"a$(rm x)\"",
+  "resources": [
+   "echo $\"a$(rm x)\"",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo \"a\\\"$(rm x)\"",
+  "resources": [
+   "echo \"a\\\"$(rm x)\"",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo 'a'\"'\"'$(rm x)'",
+  "resources": [
+   "echo 'a'\"'\"'$(rm x)'"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo \"$'\"; rm x; echo \"'\"",
+  "resources": [
+   "echo \"$'\"",
+   "rm x",
+   "echo \"'\""
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo $'a\\'b'; rm x; echo $'c'",
+  "resources": [
+   "echo $'a\\'b'",
+   "rm x",
+   "echo $'c'"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo \\\"; rm x; echo \\\"",
+  "resources": [
+   "echo \\\"",
+   "rm x",
+   "echo \\\""
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo \\\\; rm x",
+  "resources": [
+   "echo \\\\",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a\\\n; rm x",
+  "resources": [
+   "echo a",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "time rm x",
+  "resources": [
+   "time rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "time -p rm x",
+  "resources": [
+   "time -p rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "time { rm x; }",
+  "resources": [
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "! rm x",
+  "resources": [
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "nocorrect rm x",
+  "resources": [
+   "nocorrect rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "noglob rm x",
+  "resources": [
+   "noglob rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "- rm x",
+  "resources": [
+   "- rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "command -p rm x",
+  "resources": [
+   "command -p rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "builtin cd /etc",
+  "resources": [
+   "builtin cd /etc"
+  ],
+  "directories": [
+   "/etc"
+  ]
+ },
+ {
+  "command": "command cd /etc && ls",
+  "resources": [
+   "command cd /etc",
+   "ls"
+  ],
+  "directories": [
+   "/etc"
+  ]
+ },
+ {
+  "command": "exec -a foo rm x",
+  "resources": [
+   "exec -a foo rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "env -i rm x",
+  "resources": [
+   "env -i rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "env -u FOO rm x",
+  "resources": [
+   "env -u FOO rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "env FOO=1 rm x",
+  "resources": [
+   "env FOO=1 rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "env 'PATH=x' git status",
+  "resources": [
+   "env 'PATH=x' git status"
+  ],
+  "directories": []
+ },
+ {
+  "command": "env -- rm x",
+  "resources": [
+   "env -- rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "sudo -u root rm x",
+  "resources": [
+   "sudo -u root rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "sudo -- rm x",
+  "resources": [
+   "sudo -- rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "sudo -E rm x",
+  "resources": [
+   "sudo -E rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "nice -n 5 rm x",
+  "resources": [
+   "nice -n 5 rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "nice -5 rm x",
+  "resources": [
+   "nice -5 rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "nohup rm x &",
+  "resources": [
+   "nohup rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "xargs -I{} rm {}",
+  "resources": [
+   "xargs -I{} rm {}"
+  ],
+  "directories": []
+ },
+ {
+  "command": "eval rm x",
+  "resources": [
+   "eval rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "eval \"rm x\"",
+  "resources": [
+   "eval \"rm x\""
+  ],
+  "directories": []
+ },
+ {
+  "command": "trap 'rm x' EXIT",
+  "resources": [
+   "trap 'rm x' EXIT"
+  ],
+  "directories": []
+ },
+ {
+  "command": "sh -c 'rm x'",
+  "resources": [
+   "sh -c 'rm x'"
+  ],
+  "directories": []
+ },
+ {
+  "command": "zsh -c 'rm x'",
+  "resources": [
+   "zsh -c 'rm x'"
+  ],
+  "directories": []
+ },
+ {
+  "command": "find . -exec rm {} \\;",
+  "resources": [
+   "find . -exec rm {} \\;"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cd -P /etc && ls",
+  "resources": [
+   "ls"
+  ],
+  "directories": [
+   "/etc"
+  ]
+ },
+ {
+  "command": "cd -- /etc && ls",
+  "resources": [
+   "ls"
+  ],
+  "directories": [
+   "/etc"
+  ]
+ },
+ {
+  "command": "cd -L -P /etc",
+  "resources": [],
+  "directories": [
+   "/etc"
+  ]
+ },
+ {
+  "command": "cd -q /etc",
+  "resources": [],
+  "directories": [
+   "/etc"
+  ]
+ },
+ {
+  "command": "cd -s /etc",
+  "resources": [],
+  "directories": [
+   "/etc"
+  ]
+ },
+ {
+  "command": "cd /etc /tmp",
+  "resources": [],
+  "directories": [
+   "/etc",
+   "/tmp"
+  ]
+ },
+ {
+  "command": "cd - && ls",
+  "resources": [
+   "cd -",
+   "ls"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cd -1",
+  "resources": [
+   "cd -1"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cd +1",
+  "resources": [],
+  "directories": [
+   "+1"
+  ]
+ },
+ {
+  "command": "cd ~/x",
+  "resources": [],
+  "directories": [
+   "<home>/x"
+  ]
+ },
+ {
+  "command": "cd ~",
+  "resources": [],
+  "directories": [
+   "<home>"
+  ]
+ },
+ {
+  "command": "cd \"$HOME\"",
+  "resources": [
+   "cd \"$HOME\""
+  ],
+  "directories": []
+ },
+ {
+  "command": "cd $'/e\\x74c'",
+  "resources": [],
+  "directories": [
+   "/etc"
+  ]
+ },
+ {
+  "command": "cd /e''tc",
+  "resources": [],
+  "directories": [
+   "/etc"
+  ]
+ },
+ {
+  "command": "cd /e\\tc",
+  "resources": [],
+  "directories": [
+   "/etc"
+  ]
+ },
+ {
+  "command": "cd \"/etc\"",
+  "resources": [],
+  "directories": [
+   "/etc"
+  ]
+ },
+ {
+  "command": "cd /etc; ls",
+  "resources": [
+   "ls"
+  ],
+  "directories": [
+   "/etc"
+  ]
+ },
+ {
+  "command": "cd /etc >/dev/null && ls",
+  "resources": [
+   "ls"
+  ],
+  "directories": [
+   "/etc"
+  ]
+ },
+ {
+  "command": "X=1 cd /etc && ls",
+  "resources": [
+   "ls"
+  ],
+  "directories": [
+   "/etc"
+  ]
+ },
+ {
+  "command": "pushd /etc",
+  "resources": [],
+  "directories": [
+   "/etc"
+  ]
+ },
+ {
+  "command": "pushd -q /etc",
+  "resources": [],
+  "directories": [
+   "/etc"
+  ]
+ },
+ {
+  "command": "chdir /etc",
+  "resources": [],
+  "directories": [
+   "/etc"
+  ]
+ },
+ {
+  "command": "cd {/etc,/tmp}",
+  "resources": [
+   "cd {/etc,/tmp}"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cd /et*",
+  "resources": [],
+  "directories": [
+   "/et*"
+  ]
+ },
+ {
+  "command": "cd /etc(N)",
+  "resources": [],
+  "directories": [
+   "/etc(N)"
+  ]
+ },
+ {
+  "command": "for f in a b; do rm $f; done",
+  "resources": [
+   "rm $f"
+  ],
+  "directories": []
+ },
+ {
+  "command": "for f in a b; rm $f",
+  "opaque": "compound-command"
+ },
+ {
+  "command": "for f (a b) rm $f",
+  "resources": [
+   "rm $f"
+  ],
+  "directories": []
+ },
+ {
+  "command": "for f in $(rm x); do :; done",
+  "resources": [
+   "rm x",
+   ":"
+  ],
+  "directories": []
+ },
+ {
+  "command": "for ((i=0;i<1;i++)); do rm x; done",
+  "resources": [
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "while read l; do rm $l; done < f",
+  "resources": [
+   "read l",
+   "rm $l",
+   "< f"
+  ],
+  "directories": []
+ },
+ {
+  "command": "until false; do rm x; done",
+  "resources": [
+   "false",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "select x in a; do rm x; done",
+  "resources": [
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "repeat 2 rm x",
+  "resources": [
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "case x in x) rm y;; esac",
+  "resources": [
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "if true; then rm x; elif false; then rm y; else rm z; fi",
+  "resources": [
+   "true",
+   "rm x",
+   "false",
+   "rm y",
+   "rm z"
+  ],
+  "directories": []
+ },
+ {
+  "command": "if rm x; then :; fi",
+  "resources": [
+   "rm x",
+   ":"
+  ],
+  "directories": []
+ },
+ {
+  "command": "[[ -f x ]] && rm x",
+  "resources": [
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "(( 1 )) && rm x",
+  "resources": [
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "[ -f x ] && rm x",
+  "resources": [
+   "[ -f x ]",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "test -f x && rm x",
+  "resources": [
+   "test -f x",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "function f { rm x; }; f",
+  "resources": [
+   "rm x",
+   "f"
+  ],
+  "directories": []
+ },
+ {
+  "command": "f() { rm x; }; f",
+  "resources": [
+   "rm x",
+   "f"
+  ],
+  "directories": []
+ },
+ {
+  "command": "f () rm x",
+  "opaque": "compound-command"
+ },
+ {
+  "command": "alias ll='rm x'; ll",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "a=(1 2); rm x",
+  "resources": [
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "a=1 b=2 rm x",
+  "resources": [
+   "a=1 b=2 rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "a=1; rm x",
+  "resources": [
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "a=$(rm x)",
+  "resources": [
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "a=`rm x`",
+  "resources": [
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "a=1 > f",
+  "resources": [
+   "a=1 > f"
+  ],
+  "directories": []
+ },
+ {
+  "command": "export A=1 > f",
+  "resources": [
+   "export A=1 > f"
+  ],
+  "directories": []
+ },
+ {
+  "command": "export A=$(rm x)",
+  "resources": [
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "export $(rm x)",
+  "resources": [
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "export A B=2",
+  "resources": [],
+  "directories": []
+ },
+ {
+  "command": "unset PATH; git status",
+  "resources": [
+   "git status"
+  ],
+  "directories": []
+ },
+ {
+  "command": "typeset -f",
+  "resources": [],
+  "directories": []
+ },
+ {
+  "command": "declare -f f",
+  "resources": [],
+  "directories": []
+ },
+ {
+  "command": "local a=1",
+  "resources": [],
+  "directories": []
+ },
+ {
+  "command": "readonly a=1",
+  "resources": [],
+  "directories": []
+ },
+ {
+  "command": "integer i=1",
+  "resources": [
+   "integer i=1"
+  ],
+  "directories": []
+ },
+ {
+  "command": "float f=1",
+  "resources": [
+   "float f=1"
+  ],
+  "directories": []
+ },
+ {
+  "command": "let x=1",
+  "resources": [
+   "let x=1"
+  ],
+  "directories": []
+ },
+ {
+  "command": "set -- a b; rm x",
+  "resources": [
+   "set -- a b",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "setopt aliases; rm x",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "emulate sh -c 'rm x'",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "rm x & rm y",
+  "resources": [
+   "rm x",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "rm x && rm y || rm z",
+  "resources": [
+   "rm x",
+   "rm y",
+   "rm z"
+  ],
+  "directories": []
+ },
+ {
+  "command": "rm x | rm y",
+  "resources": [
+   "rm x",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "rm x\nrm y",
+  "resources": [
+   "rm x",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "rm x;rm y",
+  "resources": [
+   "rm x",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "(rm x; rm y)",
+  "resources": [
+   "rm x",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "( (rm x) )",
+  "resources": [
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "((rm x); rm y)",
+  "resources": [
+   "rm x",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "$(rm x)",
+  "resources": [
+   "$(rm x)",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "`rm x`",
+  "resources": [
+   "`rm x`",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "$(echo rm) x",
+  "resources": [
+   "$(echo rm) x",
+   "echo rm"
+  ],
+  "directories": []
+ },
+ {
+  "command": "$x y",
+  "resources": [
+   "$x y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "${x} y",
+  "resources": [
+   "${x} y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "\"$x\" y",
+  "resources": [
+   "\"$x\" y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "> f",
+  "resources": [
+   "> f"
+  ],
+  "directories": []
+ },
+ {
+  "command": "< f",
+  "resources": [
+   "< f"
+  ],
+  "directories": []
+ },
+ {
+  "command": "> f rm x",
+  "resources": [
+   "> f rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "2>&1 rm x",
+  "resources": [
+   "2>&1 rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "rm x 2>&1 >f",
+  "resources": [
+   "rm x 2>&1 >f"
+  ],
+  "directories": []
+ },
+ {
+  "command": "rm x >&2",
+  "resources": [
+   "rm x >&2"
+  ],
+  "directories": []
+ },
+ {
+  "command": "rm x >&-",
+  "resources": [
+   "rm x >&-"
+  ],
+  "directories": []
+ },
+ {
+  "command": "rm x <&0",
+  "resources": [
+   "rm x <&0"
+  ],
+  "directories": []
+ },
+ {
+  "command": "rm x {fd}>f",
+  "resources": [
+   "rm x {fd}>f"
+  ],
+  "directories": []
+ },
+ {
+  "command": "rm x >f1 >f2",
+  "resources": [
+   "rm x >f1 >f2"
+  ],
+  "directories": []
+ },
+ {
+  "command": "rm x > $(echo f)",
+  "resources": [
+   "rm x > $(echo f)",
+   "echo f"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a | tee >(rm x)",
+  "resources": [
+   "echo a",
+   "tee >(rm x)",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "diff <(ls a) <(ls b)",
+  "resources": [
+   "diff <(ls a) <(ls b)",
+   "ls a",
+   "ls b"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cat =(rm x)",
+  "resources": [
+   "cat =(rm x)",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo *(e:'rm x':)",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "echo x(#q.)",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "echo ${x//a/b}",
+  "resources": [
+   "echo ${x//a/b}"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo ${x:0:1}",
+  "resources": [
+   "echo ${x:0:1}"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo ${x#\\}}; rm x",
+  "resources": [
+   "echo ${x#\\}}",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo ${x%%\\}*}",
+  "resources": [
+   "echo ${x%%\\}*}"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo ${x:-\"}\"}; rm x",
+  "resources": [
+   "echo ${x:-\"}\"}",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo ${x:-'}'}; rm x",
+  "resources": [
+   "echo ${x:-'}'}",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo ${${x}}",
+  "resources": [
+   "echo ${${x}}"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo ${x:-${y}}; rm x",
+  "resources": [
+   "echo ${x:-${y}}",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo ${x}}; rm x",
+  "resources": [
+   "echo ${x}}",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo ${x:-{}; rm x; echo }",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "echo \"${x}\"; rm x",
+  "resources": [
+   "echo \"${x}\"",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo \"${x:-}}\"; rm x",
+  "resources": [
+   "echo \"${x:-}}\"",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo $(( 1 + 2 )); rm x",
+  "resources": [
+   "echo $(( 1 + 2 ))",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo $((1+$(rm x)))",
+  "resources": [
+   "echo $((1+$(rm x)))",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo $((1+`rm x`))",
+  "resources": [
+   "echo $((1+`rm x`))",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo $(( x = 1 ))",
+  "resources": [
+   "echo $(( x = 1 ))"
+  ],
+  "directories": []
+ },
+ {
+  "command": "x=$((1)); rm x",
+  "resources": [
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo $( (rm x) )",
+  "resources": [
+   "echo $( (rm x) )",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo $(( rm x ) )",
+  "resources": [
+   "echo $(( rm x ) )",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo $((rm x) )",
+  "resources": [
+   "echo $((rm x) )",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo $((rm x); true)",
+  "resources": [
+   "echo $((rm x); true)",
+   "rm x",
+   "true"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo \"$((rm x); true)\"",
+  "resources": [
+   "echo \"$((rm x); true)\"",
+   "rm x",
+   "true"
+  ],
+  "directories": []
+ },
+ {
+  "command": "coproc rm x",
+  "resources": [
+   "coproc rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "exec rm x",
+  "resources": [
+   "exec rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "exec 3>f",
+  "resources": [
+   "exec 3>f"
+  ],
+  "directories": []
+ },
+ {
+  "command": "exec >f",
+  "resources": [
+   "exec >f"
+  ],
+  "directories": []
+ },
+ {
+  "command": "rm 'x\ny'",
+  "resources": [
+   "rm 'x\ny'"
+  ],
+  "directories": []
+ },
+ {
+  "command": "rm \"x\ny\"; rm z",
+  "resources": [
+   "rm \"x\ny\"",
+   "rm z"
+  ],
+  "directories": []
+ },
+ {
+  "command": "rm x \\\n y; rm z",
+  "resources": [
+   "rm x \\\n y",
+   "rm z"
+  ],
+  "directories": []
+ },
+ {
+  "command": "rm x\\\n; rm z",
+  "resources": [
+   "rm x",
+   "rm z"
+  ],
+  "directories": []
+ },
+ {
+  "command": "rm x # c \\\nrm y",
+  "resources": [
+   "rm x",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "rm x \\\n#c\nrm y",
+  "resources": [
+   "rm x",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "\\\nrm x",
+  "resources": [
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "  \t rm x",
+  "resources": [
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "\nrm x",
+  "resources": [
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": ";rm x",
+  "resources": [
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "rm x;",
+  "resources": [
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "rm x;;",
+  "resources": [
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "&& rm x",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "| rm x",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "rm x |",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "rm x &&",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "echo a ) rm x",
+  "opaque": "compound-command"
+ },
+ {
+  "command": "echo (a) rm x",
+  "opaque": "compound-command"
+ },
+ {
+  "command": "(echo a",
+  "opaque": "command-substitution"
+ },
+ {
+  "command": "echo 'a",
+  "opaque": "unterminated-quote"
+ },
+ {
+  "command": "echo \"a",
+  "opaque": "unterminated-quote"
+ },
+ {
+  "command": "echo `a",
+  "opaque": "command-substitution"
+ },
+ {
+  "command": "echo $(a",
+  "opaque": "command-substitution"
+ },
+ {
+  "command": "echo ${a",
+  "opaque": "command-substitution"
+ },
+ {
+  "command": "echo $((a",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "cat <<EOF\nbody",
+  "opaque": "heredoc"
+ },
+ {
+  "command": "cat <<",
+  "opaque": "invalid-redirect"
+ },
+ {
+  "command": "cat <",
+  "opaque": "invalid-redirect"
+ },
+ {
+  "command": "cat >",
+  "opaque": "invalid-redirect"
+ },
+ {
+  "command": "echo a > ; rm x",
+  "opaque": "invalid-redirect"
+ },
+ {
+  "command": "echo a >&",
+  "opaque": "invalid-redirect"
+ },
+ {
+  "command": "echo a 2>",
+  "opaque": "invalid-redirect"
+ },
+ {
+  "command": "echo hi\r\nrm x",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "echo hi\rrm x",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "echo hi\frm x",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "echo hi\u000brm x",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "echo hi rm x",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "echo hi\u0000rm x",
+  "resources": [
+   "echo hi\u0000rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "rm\tx",
+  "resources": [
+   "rm\tx"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a;\\\nrm x",
+  "resources": [
+   "echo a",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo $'\\n'; rm x",
+  "resources": [
+   "echo $'\\n'",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo $'a'$'b'\"c\"'d'; rm x",
+  "resources": [
+   "echo $'a'$'b'\"c\"'d'",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo \"$(echo \"$(rm x)\")\"",
+  "resources": [
+   "echo \"$(echo \"$(rm x)\")\"",
+   "echo \"$(rm x)\"",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo \"$(echo ')')\"; rm x",
+  "resources": [
+   "echo \"$(echo ')')\"",
+   "echo ')'",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo $(echo ')'); rm x",
+  "resources": [
+   "echo $(echo ')')",
+   "echo ')'",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo $(echo \\)); rm x",
+  "resources": [
+   "echo $(echo \\))",
+   "echo \\)",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo $(echo \")\"); rm x",
+  "resources": [
+   "echo $(echo \")\")",
+   "echo \")\"",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo $(case x in x) rm y;; esac)",
+  "resources": [
+   "echo $(case x in x) rm y;; esac)",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo `echo ')'`; rm x",
+  "resources": [
+   "echo `echo ')'`",
+   "echo ')'",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo $(echo a #)\n); rm x",
+  "resources": [
+   "echo $(echo a #)\n)",
+   "echo a",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo \"`echo \\\"; rm x; echo \\\"`\"",
+  "resources": [
+   "echo \"`echo \\\"; rm x; echo \\\"`\"",
+   "echo \"; rm x; echo \""
+  ],
+  "directories": []
+ },
+ {
+  "command": "if true; then\n rm x\nfi",
+  "resources": [
+   "true",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "if true\nthen rm x\nfi",
+  "resources": [
+   "true",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "if (rm x) then :; fi",
+  "resources": [
+   "rm x",
+   ":"
+  ],
+  "directories": []
+ },
+ {
+  "command": "if { rm x } then :; fi",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "{ rm x } 2>/dev/null",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "{ rm x }always{ rm y }",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "{ :; } always { rm y; }",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "! { rm x; }",
+  "resources": [
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "!rm x",
+  "resources": [
+   "!rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "then rm x",
+  "opaque": "compound-command"
+ },
+ {
+  "command": "do rm x",
+  "opaque": "compound-command"
+ },
+ {
+  "command": "else rm x",
+  "opaque": "compound-command"
+ },
+ {
+  "command": "fi; rm x",
+  "opaque": "compound-command"
+ },
+ {
+  "command": "done rm x",
+  "opaque": "compound-command"
+ },
+ {
+  "command": "} rm x",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "{rm x}",
+  "resources": [
+   "{rm x}"
+  ],
+  "directories": []
+ },
+ {
+  "command": "{ rm x",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "'{' rm x",
+  "resources": [
+   "'{' rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "\\{ rm x",
+  "resources": [
+   "\\{ rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "'then' rm x",
+  "resources": [
+   "'then' rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "\"!\" rm x",
+  "resources": [
+   "\"!\" rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "time; rm x",
+  "resources": [
+   "time",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "time -p",
+  "resources": [
+   "time -p"
+  ],
+  "directories": []
+ },
+ {
+  "command": "env",
+  "resources": [
+   "env"
+  ],
+  "directories": []
+ },
+ {
+  "command": "env; rm x",
+  "resources": [
+   "env",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "sudo",
+  "resources": [
+   "sudo"
+  ],
+  "directories": []
+ },
+ {
+  "command": "command",
+  "resources": [
+   "command"
+  ],
+  "directories": []
+ },
+ {
+  "command": "exec",
+  "resources": [
+   "exec"
+  ],
+  "directories": []
+ },
+ {
+  "command": "export",
+  "resources": [],
+  "directories": []
+ },
+ {
+  "command": "export; rm x",
+  "resources": [
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "FOO=1",
+  "resources": [],
+  "directories": []
+ },
+ {
+  "command": "FOO=1 BAR=2",
+  "resources": [],
+  "directories": []
+ },
+ {
+  "command": "FOO=1 export BAR=2",
+  "resources": [
+   "FOO=1 export BAR=2"
+  ],
+  "directories": []
+ },
+ {
+  "command": "FOO=1 env rm x",
+  "resources": [
+   "FOO=1 env rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "FOO=1 sudo -u a env BAR=2 nice rm x",
+  "resources": [
+   "FOO=1 sudo -u a env BAR=2 nice rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "PATH=/x rm y",
+  "resources": [
+   "PATH=/x rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "path=/x rm y",
+  "resources": [
+   "path=/x rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "path+=/x; rm y",
+  "resources": [
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "path+=(/x); rm y",
+  "resources": [
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "PATH+=:/x rm y",
+  "resources": [
+   "PATH+=:/x rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "GIT_DIR=/x git status",
+  "resources": [
+   "GIT_DIR=/x git status"
+  ],
+  "directories": []
+ },
+ {
+  "command": "LD_PRELOAD=/x ls",
+  "resources": [
+   "LD_PRELOAD=/x ls"
+  ],
+  "directories": []
+ },
+ {
+  "command": "DYLD_INSERT_LIBRARIES=/x ls",
+  "resources": [
+   "DYLD_INSERT_LIBRARIES=/x ls"
+  ],
+  "directories": []
+ },
+ {
+  "command": "IFS=x rm y",
+  "resources": [
+   "IFS=x rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "BASH_ENV=/x bash -c true",
+  "resources": [
+   "BASH_ENV=/x bash -c true"
+  ],
+  "directories": []
+ },
+ {
+  "command": "ENV=/x sh -c true",
+  "resources": [
+   "ENV=/x sh -c true"
+  ],
+  "directories": []
+ },
+ {
+  "command": "ZDOTDIR=/x zsh -c true",
+  "resources": [
+   "ZDOTDIR=/x zsh -c true"
+  ],
+  "directories": []
+ },
+ {
+  "command": "NULLCMD=rm > x",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "READNULLCMD=rm < x",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "functions[ls]='rm x'; ls",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "aliases[ls]='rm x'; ls",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "env PATH=/x git status",
+  "resources": [
+   "env PATH=/x git status"
+  ],
+  "directories": []
+ },
+ {
+  "command": "env -i PATH=/x git status",
+  "resources": [
+   "env -i PATH=/x git status"
+  ],
+  "directories": []
+ },
+ {
+  "command": "env -S 'rm x'",
+  "resources": [
+   "env -S 'rm x'"
+  ],
+  "directories": []
+ },
+ {
+  "command": "env --split-string='rm x'",
+  "resources": [
+   "env --split-string='rm x'"
+  ],
+  "directories": []
+ },
+ {
+  "command": "env -iS 'rm x'",
+  "resources": [
+   "env -iS 'rm x'"
+  ],
+  "directories": []
+ },
+ {
+  "command": "export PATH; rm x",
+  "resources": [
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "export -n PATH",
+  "resources": [],
+  "directories": []
+ },
+ {
+  "command": "typeset -x PATH=/x",
+  "resources": [],
+  "directories": []
+ },
+ {
+  "command": "hash rm=/x/rm; rm y",
+  "resources": [
+   "hash rm=/x/rm",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "hash -d x=/etc; cd ~x",
+  "resources": [
+   "hash -d x=/etc",
+   "cd ~x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "enable -a; rm x",
+  "resources": [
+   "enable -a",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "disable rm; rm x",
+  "resources": [
+   "disable rm",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "autoload -U foo; foo",
+  "resources": [
+   "autoload -U foo",
+   "foo"
+  ],
+  "directories": []
+ },
+ {
+  "command": "zmodload zsh/system; rm x",
+  "resources": [
+   "zmodload zsh/system",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "bindkey -s a b",
+  "resources": [
+   "bindkey -s a b"
+  ],
+  "directories": []
+ },
+ {
+  "command": "unalias -a; rm x",
+  "resources": [
+   "unalias -a",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "unhash -f ls; ls",
+  "resources": [
+   "unhash -f ls",
+   "ls"
+  ],
+  "directories": []
+ },
+ {
+  "command": "unfunction ls; ls",
+  "resources": [
+   "unfunction ls",
+   "ls"
+  ],
+  "directories": []
+ },
+ {
+  "command": "zle -N foo",
+  "resources": [
+   "zle -N foo"
+  ],
+  "directories": []
+ },
+ {
+  "command": "fc -e - rm",
+  "resources": [
+   "fc -e - rm"
+  ],
+  "directories": []
+ },
+ {
+  "command": "r rm",
+  "resources": [
+   "r rm"
+  ],
+  "directories": []
+ },
+ {
+  "command": "print -z 'rm x'",
+  "resources": [
+   "print -z 'rm x'"
+  ],
+  "directories": []
+ },
+ {
+  "command": "zsh -c \"$(cat f)\"",
+  "resources": [
+   "zsh -c \"$(cat f)\"",
+   "cat f"
+  ],
+  "directories": []
+ },
+ {
+  "command": "vared -c x",
+  "resources": [
+   "vared -c x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "sched +1 rm x",
+  "resources": [
+   "sched +1 rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "zcompile x",
+  "resources": [
+   "zcompile x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "ztcp host 80",
+  "resources": [
+   "ztcp host 80"
+  ],
+  "directories": []
+ },
+ {
+  "command": "zpty x rm y",
+  "resources": [
+   "zpty x rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "zsystem flock x",
+  "resources": [
+   "zsystem flock x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a > /etc/x",
+  "resources": [
+   "echo a > /etc/x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a >> ~/.zshrc",
+  "resources": [
+   "echo a >> ~/.zshrc"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cat < /etc/passwd",
+  "resources": [
+   "cat < /etc/passwd"
+  ],
+  "directories": []
+ },
+ {
+  "command": "git stash drop",
+  "resources": [
+   "git stash drop"
+  ],
+  "directories": []
+ },
+ {
+  "command": "git st\\ash drop",
+  "resources": [
+   "git st\\ash drop"
+  ],
+  "directories": []
+ },
+ {
+  "command": "'git' stash drop",
+  "resources": [
+   "'git' stash drop"
+  ],
+  "directories": []
+ },
+ {
+  "command": "git -C /etc status",
+  "resources": [
+   "git -C /etc status"
+  ],
+  "directories": []
+ },
+ {
+  "command": "git -c core.pager=x log",
+  "resources": [
+   "git -c core.pager=x log"
+  ],
+  "directories": []
+ },
+ {
+  "command": "/bin/rm x",
+  "resources": [
+   "/bin/rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "./rm x",
+  "resources": [
+   "./rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "../x/rm y",
+  "resources": [
+   "../x/rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "~/bin/rm x",
+  "resources": [
+   "~/bin/rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "rm -- -x",
+  "resources": [
+   "rm -- -x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "rm x*",
+  "resources": [
+   "rm x*"
+  ],
+  "directories": []
+ },
+ {
+  "command": "rm [x]",
+  "resources": [
+   "rm [x]"
+  ],
+  "directories": []
+ },
+ {
+  "command": "rm x?",
+  "resources": [
+   "rm x?"
+  ],
+  "directories": []
+ },
+ {
+  "command": "rm {a,b}",
+  "resources": [
+   "rm {a,b}"
+  ],
+  "directories": []
+ },
+ {
+  "command": "rm ~x",
+  "resources": [
+   "rm ~x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "rm \"\"",
+  "resources": [
+   "rm \"\""
+  ],
+  "directories": []
+ },
+ {
+  "command": "rm ''",
+  "resources": [
+   "rm ''"
+  ],
+  "directories": []
+ },
+ {
+  "command": "'' rm x",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "\"\" rm x",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "\"\"rm x",
+  "resources": [
+   "\"\"rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "''rm x",
+  "resources": [
+   "''rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "$'' rm x",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "$empty rm x",
+  "resources": [
+   "$empty rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "\"$empty\" rm x",
+  "resources": [
+   "\"$empty\" rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "${empty} rm x",
+  "resources": [
+   "${empty} rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "$(true) rm x",
+  "resources": [
+   "$(true) rm x",
+   "true"
+  ],
+  "directories": []
+ },
+ {
+  "command": "`true` rm x",
+  "resources": [
+   "`true` rm x",
+   "true"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo ok; `true` rm x",
+  "resources": [
+   "echo ok",
+   "`true` rm x",
+   "true"
+  ],
+  "directories": []
+ },
+ {
+  "command": "X=1 $(true) rm x",
+  "resources": [
+   "X=1 $(true) rm x",
+   "true"
+  ],
+  "directories": []
+ },
+ {
+  "command": "env $(true) rm x",
+  "resources": [
+   "env $(true) rm x",
+   "true"
+  ],
+  "directories": []
+ },
+ {
+  "command": "command $empty rm x",
+  "resources": [
+   "command $empty rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "sudo $x rm y",
+  "resources": [
+   "sudo $x rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "sudo \"$x\" rm y",
+  "resources": [
+   "sudo \"$x\" rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "env \"$x\" rm y",
+  "resources": [
+   "env \"$x\" rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "env -u \"$x\" rm y",
+  "resources": [
+   "env -u \"$x\" rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "env - rm x",
+  "resources": [
+   "env - rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "env -P /x rm y",
+  "resources": [
+   "env -P /x rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "env -C /etc rm y",
+  "resources": [
+   "env -C /etc rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "env --chdir=/etc rm y",
+  "resources": [
+   "env --chdir=/etc rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "sudo -D /etc rm y",
+  "resources": [
+   "sudo -D /etc rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "sudo -i",
+  "resources": [
+   "sudo -i"
+  ],
+  "directories": []
+ },
+ {
+  "command": "sudo -s rm x",
+  "resources": [
+   "sudo -s rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "exec -c rm x",
+  "resources": [
+   "exec -c rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "exec -l rm x",
+  "resources": [
+   "exec -l rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "command -- rm x",
+  "resources": [
+   "command -- rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "builtin -- rm x",
+  "resources": [
+   "builtin -- rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "builtin echo; rm x",
+  "resources": [
+   "builtin echo",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "nohup -- rm x",
+  "resources": [
+   "nohup -- rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "nice -n5 rm x",
+  "resources": [
+   "nice -n5 rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "nice --adjustment=5 rm x",
+  "resources": [
+   "nice --adjustment=5 rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "time -f x rm y",
+  "resources": [
+   "time -f x rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "time -o f rm y",
+  "resources": [
+   "time -o f rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "xargs -n 1 rm",
+  "resources": [
+   "xargs -n 1 rm"
+  ],
+  "directories": []
+ },
+ {
+  "command": "xargs -0 rm",
+  "resources": [
+   "xargs -0 rm"
+  ],
+  "directories": []
+ },
+ {
+  "command": "xargs -P 4 -n 1 rm",
+  "resources": [
+   "xargs -P 4 -n 1 rm"
+  ],
+  "directories": []
+ },
+ {
+  "command": "xargs sh -c 'rm x'",
+  "resources": [
+   "xargs sh -c 'rm x'"
+  ],
+  "directories": []
+ },
+ {
+  "command": "nocorrect noglob command builtin rm x",
+  "resources": [
+   "nocorrect noglob command builtin rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "- - rm x",
+  "resources": [
+   "- - rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "-- rm x",
+  "resources": [
+   "-- rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "-rm x",
+  "resources": [
+   "-rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "env env env rm x",
+  "resources": [
+   "env env env rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "env sudo env rm x",
+  "resources": [
+   "env sudo env rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "timeout 5 rm x",
+  "resources": [
+   "timeout 5 rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "stdbuf -o0 rm x",
+  "resources": [
+   "stdbuf -o0 rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "watch rm x",
+  "resources": [
+   "watch rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "ionice rm x",
+  "resources": [
+   "ionice rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "setsid rm x",
+  "resources": [
+   "setsid rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "chroot / rm x",
+  "resources": [
+   "chroot / rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "arch -arm64 rm x",
+  "resources": [
+   "arch -arm64 rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "caffeinate rm x",
+  "resources": [
+   "caffeinate rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "osascript -e 'do shell script \"rm x\"'",
+  "resources": [
+   "osascript -e 'do shell script \"rm x\"'"
+  ],
+  "directories": []
+ },
+ {
+  "command": "open -a Terminal",
+  "resources": [
+   "open -a Terminal"
+  ],
+  "directories": []
+ },
+ {
+  "command": "launchctl submit -l x -- rm y",
+  "resources": [
+   "launchctl submit -l x -- rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "at now",
+  "resources": [
+   "at now"
+  ],
+  "directories": []
+ },
+ {
+  "command": "crontab -",
+  "resources": [
+   "crontab -"
+  ],
+  "directories": []
+ },
+ {
+  "command": "ssh host rm x",
+  "resources": [
+   "ssh host rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "docker run x rm y",
+  "resources": [
+   "docker run x rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "python3 -c 'import os; os.remove(\"x\")'",
+  "resources": [
+   "python3 -c 'import os; os.remove(\"x\")'"
+  ],
+  "directories": []
+ },
+ {
+  "command": "node -e 'x'",
+  "resources": [
+   "node -e 'x'"
+  ],
+  "directories": []
+ },
+ {
+  "command": "perl -e 'unlink q(x)'",
+  "resources": [
+   "perl -e 'unlink q(x)'"
+  ],
+  "directories": []
+ },
+ {
+  "command": "awk 'BEGIN{system(\"rm x\")}'",
+  "resources": [
+   "awk 'BEGIN{system(\"rm x\")}'"
+  ],
+  "directories": []
+ },
+ {
+  "command": "sed -i '' 's/a/b/' x",
+  "resources": [
+   "sed -i '' 's/a/b/' x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "vim -c ':!rm x'",
+  "resources": [
+   "vim -c ':!rm x'"
+  ],
+  "directories": []
+ },
+ {
+  "command": "git config alias.x '!rm x'",
+  "resources": [
+   "git config alias.x '!rm x'"
+  ],
+  "directories": []
+ },
+ {
+  "command": "npm run x",
+  "resources": [
+   "npm run x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "make",
+  "resources": [
+   "make"
+  ],
+  "directories": []
+ },
+ {
+  "command": "tee x",
+  "resources": [
+   "tee x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "dd of=x",
+  "resources": [
+   "dd of=x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cp a b",
+  "resources": [
+   "cp a b"
+  ],
+  "directories": []
+ },
+ {
+  "command": "mv a b",
+  "resources": [
+   "mv a b"
+  ],
+  "directories": []
+ },
+ {
+  "command": "ln -s /etc x",
+  "resources": [
+   "ln -s /etc x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "mkdir .agents",
+  "resources": [
+   "mkdir .agents"
+  ],
+  "directories": []
+ },
+ {
+  "command": "touch .agents/hooks.json",
+  "resources": [
+   "touch .agents/hooks.json"
+  ],
+  "directories": []
+ },
+ {
+  "command": "{ echo a } { rm x }",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "{ echo a } always { rm x }",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "if (false) { echo a } else { rm x }",
+  "opaque": "compound-command"
+ },
+ {
+  "command": "if (false) { echo a } elif (true) { rm x }",
+  "opaque": "compound-command"
+ },
+ {
+  "command": "if [[ -n x ]] { echo a } else { rm x }",
+  "opaque": "compound-command"
+ },
+ {
+  "command": "while (false) { echo a } ; rm x",
+  "opaque": "compound-command"
+ },
+ {
+  "command": "echo a } always { rm x }",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "echo {a} always {rm,x}",
+  "resources": [
+   "echo {a} always {rm,x}"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a {} rm x",
+  "resources": [
+   "echo a {} rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "find . -exec echo {} \\;",
+  "resources": [
+   "find . -exec echo {} \\;"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo }",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "echo {",
+  "resources": [
+   "echo {"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo { a }",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "echo a; }",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "echo '}' always",
+  "resources": [
+   "echo '}' always"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo \\} always { rm x }",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "echo a }always{ rm x }",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "echo a } | { rm x }",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "echo a } && { rm x }",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "x=1 } always { rm x }",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "cat <<EOF\nEOF\\\n\nrm x\nEOF",
+  "opaque": "heredoc"
+ },
+ {
+  "command": "cat <<EOF\n\\\nEOF\nrm x\nEOF",
+  "opaque": "heredoc"
+ },
+ {
+  "command": "cat <<EOF\nE\\\nO\\\nF\nrm x\nEOF",
+  "opaque": "heredoc"
+ },
+ {
+  "command": "cat <<-EOF\n\tEO\\\nF\nrm x\nEOF",
+  "opaque": "heredoc"
+ },
+ {
+  "command": "cat <<EOF\n${(e)x}\nEOF",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "x='$(rm y)'; cat <<EOF\n${(e)x}\nEOF",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "cat <<EOF\n${x}\nEOF",
+  "resources": [
+   "cat <<EOF\n${x}\nEOF"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cat <<EOF\n$x\nEOF",
+  "resources": [
+   "cat <<EOF\n$x\nEOF"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cat <<EOF\n${x:-a}\nEOF",
+  "resources": [
+   "cat <<EOF\n${x:-a}\nEOF"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cat <<EOF\n$[1+1]\nEOF",
+  "resources": [
+   "cat <<EOF\n$[1+1]\nEOF"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cat <<EOF\n${x[(e)1]}\nEOF",
+  "resources": [
+   "cat <<EOF\n${x[(e)1]}\nEOF"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cat <<EOF\n${x:-\\$(rm y)}\nEOF",
+  "resources": [
+   "cat <<EOF\n${x:-\\$(rm y)}\nEOF"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cat <<EOF\na \\$(rm y)\nEOF",
+  "resources": [
+   "cat <<EOF\na \\$(rm y)\nEOF"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cat <<EOF\n\\`rm y\\`\nEOF",
+  "resources": [
+   "cat <<EOF\n\\`rm y\\`\nEOF"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cat <<EOF\nbody\nEOF\nrm x",
+  "resources": [
+   "cat <<EOF\nbody\nEOF",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cat <<EOF | rm x\nbody\nEOF",
+  "resources": [
+   "cat <<EOF",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cat <<EOF\nbody\nEOF\n",
+  "resources": [
+   "cat <<EOF\nbody\nEOF"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cat <<EOF\r\nbody\r\nEOF\r\nrm x",
+  "resources": [
+   "cat <<EOF\r\nbody\r\nEOF",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cat <<'EOF'\n$(rm x)\nEOF",
+  "resources": [
+   "cat <<'EOF'\n$(rm x)\nEOF"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cat <<\"EOF\"\n$(rm x)\nEOF",
+  "resources": [
+   "cat <<\"EOF\"\n$(rm x)\nEOF"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cat <<\\EOF\n$(rm x)\nEOF",
+  "resources": [
+   "cat <<\\EOF\n$(rm x)\nEOF"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cat <<E\"O\"F\nbody\nEOF\nrm x",
+  "resources": [
+   "cat <<E\"O\"F\nbody\nEOF",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cat <<EOF;\nbody\nEOF",
+  "resources": [
+   "cat <<EOF"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cat <<EOF #c\nbody\nEOF\nrm x",
+  "resources": [
+   "cat <<EOF #c\nbody\nEOF",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cat <<EOF\\\n\nbody\nEOF\nrm x",
+  "resources": [
+   "cat <<EOF\\\n\nbody\nEOF",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cat <<EOF \\\n -n\nbody\nEOF\nrm x",
+  "resources": [
+   "cat <<EOF \\\n -n\nbody\nEOF",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cat <<EOF > f\nbody\nEOF",
+  "resources": [
+   "cat <<EOF > f\nbody\nEOF"
+  ],
+  "directories": []
+ },
+ {
+  "command": "(cat <<EOF\nbody\nEOF\n)",
+  "resources": [
+   "cat <<EOF\nbody\nEOF"
+  ],
+  "directories": []
+ },
+ {
+  "command": "(cat <<EOF)\nbody\nEOF",
+  "resources": [
+   "cat <<EOF)\nbody\nEOF"
+  ],
+  "directories": []
+ },
+ {
+  "command": "{ cat <<EOF; }\nbody\nEOF",
+  "resources": [
+   "cat <<EOF"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo $(cat <<EOF\nbody\nEOF\n)",
+  "resources": [
+   "echo $(cat <<EOF\nbody\nEOF\n)",
+   "cat <<EOF\nbody\nEOF"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo `cat <<EOF\nbody\nEOF\n`",
+  "resources": [
+   "echo `cat <<EOF\nbody\nEOF\n`",
+   "cat <<EOF\nbody\nEOF"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cat <<A; cat <<B\na\nA\nb\nB\nrm x",
+  "resources": [
+   "cat <<A",
+   "cat <<B\na\nA\nb\nB",
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cat <<A\n$(( 1 ))\nA",
+  "resources": [
+   "cat <<A\n$(( 1 ))\nA"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cat <<A\n$((x))\nA",
+  "resources": [
+   "cat <<A\n$((x))\nA"
+  ],
+  "directories": []
+ },
+ {
+  "command": "x='a[$(rm y)]'; [ \"$x\" -eq 1 ]",
+  "resources": [
+   "[ \"$x\" -eq 1 ]"
+  ],
+  "directories": []
+ },
+ {
+  "command": "x='a[$(rm y)]'; test $x -eq 1",
+  "resources": [
+   "test $x -eq 1"
+  ],
+  "directories": []
+ },
+ {
+  "command": "x='a[$(rm y)]'; integer i=$x",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "integer i='a[$(rm y)]'",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "x='$(rm y)'; a=1; echo ${a[x]}",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "x='a[$(rm y)]'; echo ${a[$x]}",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "x='a[$(rm y)]'; echo $a[$x]",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "x='a[$(rm y)]'; echo ${y:$x:1}",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "x='a[$(rm y)]'; printf %d $x",
+  "resources": [
+   "printf %d $x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "x='a[$(rm y)]'; let $x",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "x='$(rm y)'; eval \"$x\"",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "x='$(rm y)'; eval echo $x",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "x='$(rm y)'; echo ${(e)x}",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "x='$(rm y)'; echo ${~x}",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "x='$(rm y)'; echo ${=x}",
+  "resources": [
+   "echo ${=x}"
+  ],
+  "directories": []
+ },
+ {
+  "command": "x='$(rm y)'; echo $x",
+  "resources": [
+   "echo $x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "x='rm y'; $x",
+  "resources": [
+   "$x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "x='rm y'; ${=x}",
+  "resources": [
+   "${=x}"
+  ],
+  "directories": []
+ },
+ {
+  "command": "x='rm y'; $=x",
+  "resources": [
+   "$=x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "x='rm y'; \"$x\"",
+  "resources": [
+   "\"$x\""
+  ],
+  "directories": []
+ },
+ {
+  "command": "x='$(rm y)'; print -P \"$x\"",
+  "resources": [
+   "print -P \"$x\""
+  ],
+  "directories": []
+ },
+ {
+  "command": "x='$(rm y)'; print -P '%(?.a.b)'",
+  "resources": [
+   "print -P '%(?.a.b)'"
+  ],
+  "directories": []
+ },
+ {
+  "command": "setopt promptsubst; print -P '$(rm y)'",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "print -P '$(rm y)'",
+  "resources": [
+   "print -P '$(rm y)'"
+  ],
+  "directories": []
+ },
+ {
+  "command": "PS4='$(rm y)'; set -x; true",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "PS4='$(rm y)' zsh -xc true",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "set -x",
+  "resources": [
+   "set -x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "set -k",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "set -o aliases",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "set -o globsubst",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "setopt globsubst; x='*'; echo $x",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "setopt",
+  "resources": [
+   "setopt"
+  ],
+  "directories": []
+ },
+ {
+  "command": "setopt nullglob",
+  "resources": [
+   "setopt nullglob"
+  ],
+  "directories": []
+ },
+ {
+  "command": "setopt extendedglob; echo *(#qe:'rm y':)",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "setopt shwordsplit; x='rm y'; $x",
+  "resources": [
+   "setopt shwordsplit",
+   "$x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "setopt -m 'glob*'",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "unsetopt interactivecomments",
+  "resources": [
+   "unsetopt interactivecomments"
+  ],
+  "directories": []
+ },
+ {
+  "command": "unsetopt aliases",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "setopt ignorebraces",
+  "resources": [
+   "setopt ignorebraces"
+  ],
+  "directories": []
+ },
+ {
+  "command": "setopt ignoreclosebraces",
+  "resources": [
+   "setopt ignoreclosebraces"
+  ],
+  "directories": []
+ },
+ {
+  "command": "setopt kshglob",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "setopt ksharrays",
+  "resources": [
+   "setopt ksharrays"
+  ],
+  "directories": []
+ },
+ {
+  "command": "setopt shglob",
+  "resources": [
+   "setopt shglob"
+  ],
+  "directories": []
+ },
+ {
+  "command": "setopt cshjunkiequotes",
+  "resources": [
+   "setopt cshjunkiequotes"
+  ],
+  "directories": []
+ },
+ {
+  "command": "setopt rcquotes",
+  "resources": [
+   "setopt rcquotes"
+  ],
+  "directories": []
+ },
+ {
+  "command": "setopt posixidentifiers",
+  "resources": [
+   "setopt posixidentifiers"
+  ],
+  "directories": []
+ },
+ {
+  "command": "setopt braceccl",
+  "resources": [
+   "setopt braceccl"
+  ],
+  "directories": []
+ },
+ {
+  "command": "setopt magicequalsubst",
+  "resources": [
+   "setopt magicequalsubst"
+  ],
+  "directories": []
+ },
+ {
+  "command": "setopt autocd; /etc",
+  "resources": [
+   "setopt autocd",
+   "/etc"
+  ],
+  "directories": []
+ },
+ {
+  "command": "setopt cdablevars; x=/etc; cd x",
+  "resources": [
+   "setopt cdablevars"
+  ],
+  "directories": [
+   "x"
+  ]
+ },
+ {
+  "command": "setopt chaselinks; cd link/..",
+  "resources": [
+   "setopt chaselinks"
+  ],
+  "directories": [
+   "link/.."
+  ]
+ },
+ {
+  "command": "setopt pushdminus",
+  "resources": [
+   "setopt pushdminus"
+  ],
+  "directories": []
+ },
+ {
+  "command": "setopt globassign",
+  "resources": [
+   "setopt globassign"
+  ],
+  "directories": []
+ },
+ {
+  "command": "setopt cprecedences",
+  "resources": [
+   "setopt cprecedences"
+  ],
+  "directories": []
+ },
+ {
+  "command": "setopt octalzeroes",
+  "resources": [
+   "setopt octalzeroes"
+  ],
+  "directories": []
+ },
+ {
+  "command": "setopt errexit",
+  "resources": [
+   "setopt errexit"
+  ],
+  "directories": []
+ },
+ {
+  "command": "setopt shfileexpansion",
+  "resources": [
+   "setopt shfileexpansion"
+  ],
+  "directories": []
+ },
+ {
+  "command": "setopt posixbuiltins",
+  "resources": [
+   "setopt posixbuiltins"
+  ],
+  "directories": []
+ },
+ {
+  "command": "setopt posixaliases",
+  "resources": [
+   "setopt posixaliases"
+  ],
+  "directories": []
+ },
+ {
+  "command": "setopt nomultios",
+  "resources": [
+   "setopt nomultios"
+  ],
+  "directories": []
+ },
+ {
+  "command": "setopt noequals",
+  "resources": [
+   "setopt noequals"
+  ],
+  "directories": []
+ },
+ {
+  "command": "setopt nobanghist",
+  "resources": [
+   "setopt nobanghist"
+  ],
+  "directories": []
+ },
+ {
+  "command": "setopt nounset",
+  "resources": [
+   "setopt nounset"
+  ],
+  "directories": []
+ },
+ {
+  "command": "setopt localoptions",
+  "resources": [
+   "setopt localoptions"
+  ],
+  "directories": []
+ },
+ {
+  "command": "options[globsubst]=on",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "options=(globsubst on)",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "emulate sh",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "emulate -L zsh",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "emulate ksh -c 'echo a'",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "read x; $x",
+  "resources": [
+   "read x",
+   "$x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo 'rm y' | read x; $x",
+  "resources": [
+   "echo 'rm y'",
+   "read x",
+   "$x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "read -r x < f",
+  "resources": [
+   "read -r x < f"
+  ],
+  "directories": []
+ },
+ {
+  "command": "read x <<< 'a[$(rm y)]'; echo $((x))",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "getopts a x",
+  "resources": [
+   "getopts a x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "private x=1",
+  "resources": [
+   "private x=1"
+  ],
+  "directories": []
+ },
+ {
+  "command": "zstyle ':x' y z",
+  "resources": [
+   "zstyle ':x' y z"
+  ],
+  "directories": []
+ },
+ {
+  "command": "zparseopts a=x",
+  "resources": [
+   "zparseopts a=x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "stat -A x f",
+  "resources": [
+   "stat -A x f"
+  ],
+  "directories": []
+ },
+ {
+  "command": "printf -v x '%s' a",
+  "resources": [
+   "printf -v x '%s' a"
+  ],
+  "directories": []
+ },
+ {
+  "command": "print -v x a",
+  "resources": [
+   "print -v x a"
+  ],
+  "directories": []
+ },
+ {
+  "command": "vared x",
+  "resources": [
+   "vared x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "typeset -i x='a[$(rm y)]'",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "typeset x; x=$(rm y)",
+  "resources": [
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "local -a a=( $(rm y) )",
+  "resources": [
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "a=( $(rm y) )",
+  "resources": [
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "a=( `rm y` )",
+  "resources": [
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "a=( b c ) ; rm x",
+  "resources": [
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "a=(b c) rm x",
+  "resources": [
+   "a=(b c) rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "a+=(b); rm x",
+  "resources": [
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "a[1]=b; rm x",
+  "resources": [
+   "rm x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "a[$(rm y)]=b",
+  "resources": [
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "a[`rm y`]=b",
+  "resources": [
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "typeset -A h=( [a]=$(rm y) )",
+  "resources": [
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a=(b c)",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "echo =(rm y)",
+  "resources": [
+   "echo =(rm y)",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo =ls",
+  "resources": [
+   "echo =ls"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo x=$(rm y)",
+  "resources": [
+   "echo x=$(rm y)",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo ${x@P}",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "echo ${!x}",
+  "resources": [
+   "echo ${!x}"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo ${(%)x}",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "echo ${(q)x}",
+  "resources": [
+   "echo ${(q)x}"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo ${(s:,:)x}",
+  "resources": [
+   "echo ${(s:,:)x}"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo ${x:-(}; rm y; echo )",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "echo ${x:-[}; rm y",
+  "resources": [
+   "echo ${x:-[}",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo ${x:-{}",
+  "resources": [
+   "echo ${x:-{}"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo ${x:-{}}; rm y",
+  "resources": [
+   "echo ${x:-{}}",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo ${x:-{}; rm y",
+  "resources": [
+   "echo ${x:-{}",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo ${x:-a{b}; rm y; echo c}",
+  "resources": [
+   "echo ${x:-a{b}",
+   "rm y",
+   "echo c}"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo \"${x:-{}; rm y; echo }\"",
+  "resources": [
+   "echo \"${x:-{}; rm y; echo }\""
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo ${x:-${y:-{}}; rm y; echo }",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "echo ${x:+{}; rm y; echo }",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "echo ${x#{}; rm y; echo }",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "echo ${x/{/}; rm y; echo }",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "echo ${{}; rm y; echo }",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "echo ${x:-\\{}; rm y; echo }",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "echo $x{}; rm y; echo }",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "echo ${x}{}; rm y",
+  "resources": [
+   "echo ${x}{}",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo ${x:-a;rm y}",
+  "resources": [
+   "echo ${x:-a;rm y}"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo ${x:-a|rm y}",
+  "resources": [
+   "echo ${x:-a|rm y}"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo ${x:-a&rm y}",
+  "resources": [
+   "echo ${x:-a&rm y}"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo ${x:-a\nrm y\n}",
+  "resources": [
+   "echo ${x:-a\nrm y\n}"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo ${x:-a b}; rm y",
+  "resources": [
+   "echo ${x:-a b}",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo ${x:-a) rm y",
+  "opaque": "command-substitution"
+ },
+ {
+  "command": "echo $(echo ${x:-)}; rm y)",
+  "resources": [
+   "echo $(echo ${x:-)}; rm y)",
+   "echo ${x:-)}",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo $(echo ${x:-(}; rm y)",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "echo $(( 1 )) ; rm y",
+  "resources": [
+   "echo $(( 1 ))",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo $((1)); rm y",
+  "resources": [
+   "echo $((1))",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo $(( x[1] ))",
+  "resources": [
+   "echo $(( x[1] ))"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo $(( x[$(rm y)] ))",
+  "resources": [
+   "echo $(( x[$(rm y)] ))",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo $(( `rm y` ))",
+  "resources": [
+   "echo $(( `rm y` ))",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo $(( ${x:-$(rm y)} ))",
+  "resources": [
+   "echo $(( ${x:-$(rm y)} ))",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo $(( $x ))",
+  "resources": [
+   "echo $(( $x ))"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo $(( x ? y : z ))",
+  "resources": [
+   "echo $(( x ? y : z ))"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo $((1))) ; rm y",
+  "opaque": "compound-command"
+ },
+ {
+  "command": "echo $(( 1 ) ; rm y; echo ( 2 ))",
+  "opaque": "compound-command"
+ },
+ {
+  "command": "echo $((1 ; rm y))",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "echo $((1 | rm y))",
+  "resources": [
+   "echo $((1 | rm y))"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo $((1 && rm y))",
+  "resources": [
+   "echo $((1 && rm y))"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo $((1 > f))",
+  "resources": [
+   "echo $((1 > f))"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo $((a=1,b=2))",
+  "resources": [
+   "echo $((a=1,b=2))"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo $((#a))",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "echo $(( ##a ))",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "echo $((1 # rm y\n))",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "echo $((1))\\\n; rm y",
+  "resources": [
+   "echo $((1))",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo $(\\\n(rm y); true)",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "echo $\\\n((rm y); true)",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "echo $(\\\n\\\n(rm y) )",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "echo $[`rm y`]",
+  "resources": [
+   "echo $[`rm y`]",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo $[$(rm y)]",
+  "resources": [
+   "echo $[$(rm y)]",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "x=$[1+1]",
+  "resources": [],
+  "directories": []
+ },
+ {
+  "command": "echo \"$[1+1]\"",
+  "resources": [
+   "echo \"$[1+1]\""
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo `echo $(( 1 ))`",
+  "resources": [
+   "echo `echo $(( 1 ))`",
+   "echo $(( 1 ))"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo `(rm y); true`",
+  "resources": [
+   "echo `(rm y); true`",
+   "rm y",
+   "true"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo `((rm y); true)`",
+  "resources": [
+   "echo `((rm y); true)`",
+   "rm y",
+   "true"
+  ],
+  "directories": []
+ },
+ {
+  "command": "((rm y); true)",
+  "resources": [
+   "rm y",
+   "true"
+  ],
+  "directories": []
+ },
+ {
+  "command": "(( 1 + 1 ))",
+  "resources": [],
+  "directories": []
+ },
+ {
+  "command": "((1)) ; rm y",
+  "resources": [
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "( (rm y); true )",
+  "resources": [
+   "rm y",
+   "true"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a\\\n\\\n; rm y",
+  "resources": [
+   "echo a",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo 'a'\\''b'; rm y",
+  "resources": [
+   "echo 'a'\\''b'",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo \"a\"\\\"\"b\"; rm y",
+  "resources": [
+   "echo \"a\"\\\"\"b\"",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo $'\\''; rm y; echo $'\\''",
+  "resources": [
+   "echo $'\\''",
+   "rm y",
+   "echo $'\\''"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo $'\\\\'; rm y; echo $'\\\\'",
+  "resources": [
+   "echo $'\\\\'",
+   "rm y",
+   "echo $'\\\\'"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo $'a\\\nb'; rm y",
+  "resources": [
+   "echo $'a\\\nb'",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo $'\\x27'; rm y; echo $'\\x27'",
+  "resources": [
+   "echo $'\\x27'",
+   "rm y",
+   "echo $'\\x27'"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo $'\\u0027'; rm y",
+  "resources": [
+   "echo $'\\u0027'",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo $'\\C-a'; rm y",
+  "opaque": "unsupported-escape"
+ },
+ {
+  "command": "echo \"$'\"; rm y",
+  "resources": [
+   "echo \"$'\"",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo \"a$\"; rm y",
+  "resources": [
+   "echo \"a$\"",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a$; rm y",
+  "resources": [
+   "echo a$",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo $; rm y",
+  "resources": [
+   "echo $",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo $\n rm y",
+  "resources": [
+   "echo $",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo \"\\\n\"; rm y",
+  "resources": [
+   "echo \"\\\n\"",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo '\\'; rm y; echo '\\'",
+  "resources": [
+   "echo '\\'",
+   "rm y",
+   "echo '\\'"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo \"\\\\\"; rm y",
+  "resources": [
+   "echo \"\\\\\"",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo \"\\$(rm y)\"",
+  "resources": [
+   "echo \"\\$(rm y)\""
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo \"\\`rm y\\`\"",
+  "resources": [
+   "echo \"\\`rm y\\`\""
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo \\$(rm y)",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "echo \\`rm y\\`",
+  "resources": [
+   "echo \\`rm y\\`"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo '$(rm y)'",
+  "resources": [
+   "echo '$(rm y)'"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo \"'$(rm y)'\"",
+  "resources": [
+   "echo \"'$(rm y)'\"",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo '\"'$(rm y)'\"'",
+  "resources": [
+   "echo '\"'$(rm y)'\"'",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo `echo '\\`'; rm y`",
+  "resources": [
+   "echo `echo '\\`'; rm y`",
+   "echo '`'",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo `echo \"\\`rm y\\`\"`",
+  "resources": [
+   "echo `echo \"\\`rm y\\`\"`",
+   "echo \"`rm y`\"",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo `echo \\\\`rm y\\\\``",
+  "opaque": "command-substitution"
+ },
+ {
+  "command": "echo `echo \\$(rm y)`",
+  "resources": [
+   "echo `echo \\$(rm y)`",
+   "echo $(rm y)",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo `echo '\\$(rm y)'`",
+  "resources": [
+   "echo `echo '\\$(rm y)'`",
+   "echo '$(rm y)'"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo `echo \\\\$(rm y)`",
+  "opaque": "command-substitution"
+ },
+ {
+  "command": "echo $(echo `rm y`)",
+  "resources": [
+   "echo $(echo `rm y`)",
+   "echo `rm y`",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo $(echo $(echo $(rm y)))",
+  "resources": [
+   "echo $(echo $(echo $(rm y)))",
+   "echo $(echo $(rm y))",
+   "echo $(rm y)",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo \"$(echo \"`rm y`\")\"",
+  "resources": [
+   "echo \"$(echo \"`rm y`\")\"",
+   "echo \"`rm y`\"",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo ~+; rm y",
+  "resources": [
+   "echo ~+",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo ~-/x",
+  "resources": [
+   "echo ~-/x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a>&2; rm y",
+  "resources": [
+   "echo a>&2",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a>&2 rm y",
+  "resources": [
+   "echo a>&2 rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a 2>&1|rm y",
+  "resources": [
+   "echo a 2>&1",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a>f;rm y",
+  "resources": [
+   "echo a>f",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a>|f",
+  "resources": [
+   "echo a>|f"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a>>f",
+  "resources": [
+   "echo a>>f"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a<>f",
+  "resources": [
+   "echo a<>f"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a 1<&2",
+  "resources": [
+   "echo a 1<&2"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a >&f",
+  "resources": [
+   "echo a >&f"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a &>f",
+  "resources": [
+   "echo a &>f"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a &>>f",
+  "resources": [
+   "echo a &>>f"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a >& f rm y",
+  "resources": [
+   "echo a >& f rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a &> f rm y",
+  "resources": [
+   "echo a &> f rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a > f > g",
+  "resources": [
+   "echo a > f > g"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a >f>g",
+  "opaque": "invalid-redirect"
+ },
+ {
+  "command": "echo a 2>f 3>g",
+  "resources": [
+   "echo a 2>f 3>g"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a 10>f",
+  "resources": [
+   "echo a 10>f"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a2>f",
+  "resources": [
+   "echo a2>f"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a 2 >f",
+  "resources": [
+   "echo a 2 >f"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a <<<b; rm y",
+  "resources": [
+   "echo a <<<b",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a <<<'b\nrm y'",
+  "resources": [
+   "echo a <<<'b\nrm y'"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a <<< b <<< c",
+  "resources": [
+   "echo a <<< b <<< c"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a << EOF\nb\nEOF",
+  "resources": [
+   "echo a << EOF\nb\nEOF"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a <<EOF <<< b\nb\nEOF",
+  "resources": [
+   "echo a <<EOF <<< b\nb\nEOF"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a <( rm y ) >( rm z )",
+  "resources": [
+   "echo a <( rm y ) >( rm z )",
+   "rm y",
+   "rm z"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a > >( rm y )",
+  "resources": [
+   "echo a > >( rm y )",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a < <( rm y )",
+  "resources": [
+   "echo a < <( rm y )",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a >>( rm y )",
+  "opaque": "compound-command"
+ },
+ {
+  "command": "echo a <<( rm y )",
+  "opaque": "invalid-redirect"
+ },
+ {
+  "command": "echo a <<<( rm y )",
+  "opaque": "compound-command"
+ },
+ {
+  "command": "echo a <<<$( rm y )",
+  "resources": [
+   "echo a <<<$( rm y )",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a <&$(rm y)",
+  "resources": [
+   "echo a <&$(rm y)",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a >&$(rm y)",
+  "resources": [
+   "echo a >&$(rm y)",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a > \"$(rm y)\"",
+  "resources": [
+   "echo a > \"$(rm y)\"",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a > `rm y`",
+  "resources": [
+   "echo a > `rm y`",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a > f$(rm y)g",
+  "resources": [
+   "echo a > f$(rm y)g",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "> $(rm y)",
+  "resources": [
+   "> $(rm y)",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "< $(rm y)",
+  "resources": [
+   "< $(rm y)",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "> f; rm y",
+  "resources": [
+   "> f",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "<f rm y",
+  "resources": [
+   "<f rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "<f >g",
+  "resources": [
+   "<f >g"
+  ],
+  "directories": []
+ },
+ {
+  "command": "< f | rm y",
+  "resources": [
+   "< f",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "&> f rm y",
+  "resources": [
+   "&> f rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "2>&1",
+  "resources": [
+   "2>&1"
+  ],
+  "directories": []
+ },
+ {
+  "command": "a=1 > $(rm y)",
+  "resources": [
+   "a=1 > $(rm y)",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "export a=1 > $(rm y)",
+  "resources": [
+   "export a=1 > $(rm y)",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cd /etc > $(rm y)",
+  "resources": [
+   "rm y"
+  ],
+  "directories": [
+   "/etc"
+  ]
+ },
+ {
+  "command": "cd $(rm y)",
+  "resources": [
+   "cd $(rm y)",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cd `rm y`",
+  "resources": [
+   "cd `rm y`",
+   "rm y"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cd \"$(echo /etc)\" && ls",
+  "resources": [
+   "cd \"$(echo /etc)\"",
+   "echo /etc",
+   "ls"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cd ${x:-/etc} && ls",
+  "resources": [
+   "cd ${x:-/etc}",
+   "ls"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cd /etc/$x && ls",
+  "resources": [
+   "cd /etc/$x",
+   "ls"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cd ../../.. && ls",
+  "resources": [
+   "ls"
+  ],
+  "directories": [
+   "../../.."
+  ]
+ },
+ {
+  "command": "cd ./../.. && ls",
+  "resources": [
+   "ls"
+  ],
+  "directories": [
+   "./../.."
+  ]
+ },
+ {
+  "command": "cd sub/../../.. && ls",
+  "resources": [
+   "ls"
+  ],
+  "directories": [
+   "sub/../../.."
+  ]
+ },
+ {
+  "command": "cd // && ls",
+  "resources": [
+   "ls"
+  ],
+  "directories": [
+   "//"
+  ]
+ },
+ {
+  "command": "cd /./etc && ls",
+  "resources": [
+   "ls"
+  ],
+  "directories": [
+   "/./etc"
+  ]
+ },
+ {
+  "command": "cd '' && ls",
+  "resources": [
+   "ls"
+  ],
+  "directories": [
+   ""
+  ]
+ },
+ {
+  "command": "cd \"\" && ls",
+  "resources": [
+   "ls"
+  ],
+  "directories": [
+   ""
+  ]
+ },
+ {
+  "command": "cd -- && ls",
+  "resources": [
+   "cd --",
+   "ls"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cd -- -x && ls",
+  "resources": [
+   "ls"
+  ],
+  "directories": [
+   "-x"
+  ]
+ },
+ {
+  "command": "cd -P -- /etc && ls",
+  "resources": [
+   "ls"
+  ],
+  "directories": [
+   "/etc"
+  ]
+ },
+ {
+  "command": "cd -LP /etc",
+  "resources": [],
+  "directories": [
+   "/etc"
+  ]
+ },
+ {
+  "command": "cd -e /etc",
+  "resources": [],
+  "directories": [
+   "/etc"
+  ]
+ },
+ {
+  "command": "cd -@ /etc",
+  "resources": [],
+  "directories": [
+   "/etc"
+  ]
+ },
+ {
+  "command": "cd -x /etc",
+  "resources": [],
+  "directories": [
+   "/etc"
+  ]
+ },
+ {
+  "command": "cd --help",
+  "resources": [
+   "cd --help"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cd /etc -P",
+  "resources": [],
+  "directories": [
+   "/etc"
+  ]
+ },
+ {
+  "command": "cd /etc#x",
+  "resources": [],
+  "directories": [
+   "/etc#x"
+  ]
+ },
+ {
+  "command": "cd /etc # x",
+  "resources": [],
+  "directories": [
+   "/etc"
+  ]
+ },
+ {
+  "command": "cd /etc;ls",
+  "resources": [
+   "ls"
+  ],
+  "directories": [
+   "/etc"
+  ]
+ },
+ {
+  "command": "cd /etc|ls",
+  "resources": [
+   "ls"
+  ],
+  "directories": [
+   "/etc"
+  ]
+ },
+ {
+  "command": "cd /etc&&ls",
+  "resources": [
+   "ls"
+  ],
+  "directories": [
+   "/etc"
+  ]
+ },
+ {
+  "command": "cd /etc\nls",
+  "resources": [
+   "ls"
+  ],
+  "directories": [
+   "/etc"
+  ]
+ },
+ {
+  "command": "cd\t/etc",
+  "resources": [],
+  "directories": [
+   "/etc"
+  ]
+ },
+ {
+  "command": "cd\\\n/etc",
+  "resources": [
+   "cd\\\n/etc"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cd \\\n/etc",
+  "resources": [],
+  "directories": [
+   "/etc"
+  ]
+ },
+ {
+  "command": "c\\d /etc",
+  "resources": [
+   "c\\d /etc"
+  ],
+  "directories": []
+ },
+ {
+  "command": "'cd' /etc",
+  "resources": [
+   "'cd' /etc"
+  ],
+  "directories": []
+ },
+ {
+  "command": "\"cd\" /etc",
+  "resources": [
+   "\"cd\" /etc"
+  ],
+  "directories": []
+ },
+ {
+  "command": "c''d /etc",
+  "resources": [
+   "c''d /etc"
+  ],
+  "directories": []
+ },
+ {
+  "command": "$'cd' /etc",
+  "resources": [
+   "$'cd' /etc"
+  ],
+  "directories": []
+ },
+ {
+  "command": "\\cd /etc",
+  "resources": [
+   "\\cd /etc"
+  ],
+  "directories": []
+ },
+ {
+  "command": "builtin cd /etc && ls",
+  "resources": [
+   "builtin cd /etc",
+   "ls"
+  ],
+  "directories": [
+   "/etc"
+  ]
+ },
+ {
+  "command": "command cd /etc",
+  "resources": [
+   "command cd /etc"
+  ],
+  "directories": [
+   "/etc"
+  ]
+ },
+ {
+  "command": "builtin -- cd /etc",
+  "resources": [
+   "builtin -- cd /etc"
+  ],
+  "directories": [
+   "/etc"
+  ]
+ },
+ {
+  "command": "noglob cd /etc",
+  "resources": [
+   "noglob cd /etc"
+  ],
+  "directories": []
+ },
+ {
+  "command": "nocorrect cd /etc",
+  "resources": [
+   "nocorrect cd /etc"
+  ],
+  "directories": []
+ },
+ {
+  "command": "exec cd /etc",
+  "resources": [
+   "exec cd /etc"
+  ],
+  "directories": []
+ },
+ {
+  "command": "- cd /etc",
+  "resources": [
+   "- cd /etc"
+  ],
+  "directories": []
+ },
+ {
+  "command": "time cd /etc",
+  "resources": [
+   "time cd /etc"
+  ],
+  "directories": []
+ },
+ {
+  "command": "! cd /etc",
+  "resources": [],
+  "directories": [
+   "/etc"
+  ]
+ },
+ {
+  "command": "env cd /etc",
+  "resources": [
+   "env cd /etc"
+  ],
+  "directories": []
+ },
+ {
+  "command": "sudo cd /etc",
+  "resources": [
+   "sudo cd /etc"
+  ],
+  "directories": []
+ },
+ {
+  "command": "X=1 Y=2 cd /etc",
+  "resources": [],
+  "directories": [
+   "/etc"
+  ]
+ },
+ {
+  "command": "X=$(rm y) cd /etc",
+  "resources": [
+   "rm y"
+  ],
+  "directories": [
+   "/etc"
+  ]
+ },
+ {
+  "command": "if cd /etc; then ls; fi",
+  "resources": [
+   "ls"
+  ],
+  "directories": [
+   "/etc"
+  ]
+ },
+ {
+  "command": "{ cd /etc; ls; }",
+  "resources": [
+   "ls"
+  ],
+  "directories": [
+   "/etc"
+  ]
+ },
+ {
+  "command": "(cd /etc; ls)",
+  "resources": [
+   "ls"
+  ],
+  "directories": [
+   "/etc"
+  ]
+ },
+ {
+  "command": "$(cd /etc; ls)",
+  "resources": [
+   "$(cd /etc; ls)",
+   "ls"
+  ],
+  "directories": [
+   "/etc"
+  ]
+ },
+ {
+  "command": "echo `cd /etc; ls`",
+  "resources": [
+   "echo `cd /etc; ls`",
+   "ls"
+  ],
+  "directories": [
+   "/etc"
+  ]
+ },
+ {
+  "command": "cd /etc && cd sub && ls",
+  "resources": [
+   "ls"
+  ],
+  "directories": [
+   "/etc",
+   "sub"
+  ]
+ },
+ {
+  "command": "cd sub; cd /etc",
+  "resources": [],
+  "directories": [
+   "sub",
+   "/etc"
+  ]
+ },
+ {
+  "command": "pushd /etc && popd && ls",
+  "resources": [
+   "popd",
+   "ls"
+  ],
+  "directories": [
+   "/etc"
+  ]
+ },
+ {
+  "command": "pushd -n /etc",
+  "resources": [],
+  "directories": [
+   "/etc"
+  ]
+ },
+ {
+  "command": "pushd /etc /tmp",
+  "resources": [],
+  "directories": [
+   "/etc",
+   "/tmp"
+  ]
+ },
+ {
+  "command": "popd +1",
+  "resources": [
+   "popd +1"
+  ],
+  "directories": []
+ },
+ {
+  "command": "popd -q",
+  "resources": [
+   "popd -q"
+  ],
+  "directories": []
+ },
+ {
+  "command": "chdir -P /etc",
+  "resources": [],
+  "directories": [
+   "/etc"
+  ]
+ },
+ {
+  "command": "set-location /etc",
+  "resources": [],
+  "directories": [
+   "/etc"
+  ]
+ },
+ {
+  "command": "push-location /etc",
+  "resources": [],
+  "directories": [
+   "/etc"
+  ]
+ },
+ {
+  "command": "dirs -c",
+  "resources": [
+   "dirs -c"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cd ~+",
+  "resources": [],
+  "directories": [
+   "<home>/projects/opencode-antigravity"
+  ]
+ },
+ {
+  "command": "cd ~-",
+  "resources": [
+   "cd ~-"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cd ~0",
+  "resources": [
+   "cd ~0"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cd ~/",
+  "resources": [],
+  "directories": [
+   "<home>"
+  ]
+ },
+ {
+  "command": "cd ~/../..",
+  "resources": [],
+  "directories": [
+   "/"
+  ]
+ },
+ {
+  "command": "cd ~\\root",
+  "resources": [],
+  "directories": [
+   "/var/root"
+  ]
+ },
+ {
+  "command": "cd \"~\"",
+  "resources": [],
+  "directories": [
+   "<home>"
+  ]
+ },
+ {
+  "command": "cd '~/x'",
+  "resources": [],
+  "directories": [
+   "<home>/x"
+  ]
+ },
+ {
+  "command": "cd \\~",
+  "resources": [],
+  "directories": [
+   "<home>"
+  ]
+ },
+ {
+  "command": "cd ~\"\"/x",
+  "resources": [],
+  "directories": [
+   "<home>/x"
+  ]
+ },
+ {
+  "command": "cd ${HOME}",
+  "resources": [
+   "cd ${HOME}"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cd \"${HOME}/x\"",
+  "resources": [
+   "cd \"${HOME}/x\""
+  ],
+  "directories": []
+ },
+ {
+  "command": "cd =ls",
+  "resources": [],
+  "directories": [
+   "=ls"
+  ]
+ },
+ {
+  "command": "cd <(ls)",
+  "resources": [
+   "cd <(ls)",
+   "ls"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cd {a,b}",
+  "resources": [
+   "cd {a,b}"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cd a{b,c}",
+  "resources": [
+   "cd a{b,c}"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cd a*",
+  "resources": [],
+  "directories": [
+   "a*"
+  ]
+ },
+ {
+  "command": "cd a?",
+  "resources": [],
+  "directories": [
+   "a?"
+  ]
+ },
+ {
+  "command": "cd [a]",
+  "resources": [],
+  "directories": [
+   "[a]"
+  ]
+ },
+ {
+  "command": "cd a b",
+  "resources": [],
+  "directories": [
+   "a",
+   "b"
+  ]
+ },
+ {
+  "command": "cd a b c",
+  "resources": [],
+  "directories": [
+   "a",
+   "b",
+   "c"
+  ]
+ },
+ {
+  "command": "cd /etc 2>/dev/null",
+  "resources": [],
+  "directories": [
+   "/etc"
+  ]
+ },
+ {
+  "command": "cd /etc 2>&1 | cat",
+  "resources": [
+   "cat"
+  ],
+  "directories": [
+   "/etc"
+  ]
+ },
+ {
+  "command": "cd /etc &",
+  "resources": [],
+  "directories": [
+   "/etc"
+  ]
+ },
+ {
+  "command": "cd /etc & ls",
+  "resources": [
+   "ls"
+  ],
+  "directories": [
+   "/etc"
+  ]
+ },
+ {
+  "command": "printf %d 'path[$(touch m)]'",
+  "resources": [
+   "printf %d 'path[$(touch m)]'"
+  ],
+  "directories": []
+ },
+ {
+  "command": "printf %d 'BASH_VERSINFO[$(touch m)]'",
+  "resources": [
+   "printf %d 'BASH_VERSINFO[$(touch m)]'"
+  ],
+  "directories": []
+ },
+ {
+  "command": "test 'path[$(touch m)]' -eq 1",
+  "resources": [
+   "test 'path[$(touch m)]' -eq 1"
+  ],
+  "directories": []
+ },
+ {
+  "command": "let 'path[$(touch m)]'",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "echo 'path[$(touch m)]'",
+  "resources": [
+   "echo 'path[$(touch m)]'"
+  ],
+  "directories": []
+ },
+ {
+  "command": "true; shift 'path[$(touch m)]'",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "exit 'path[$(touch m)]'",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "ulimit -n 'path[$(touch m)]'",
+  "resources": [
+   "ulimit -n 'path[$(touch m)]'"
+  ],
+  "directories": []
+ },
+ {
+  "command": "kill -0 'path[$(touch m)]'",
+  "resources": [
+   "kill -0 'path[$(touch m)]'"
+  ],
+  "directories": []
+ },
+ {
+  "command": "wait 'path[$(touch m)]'",
+  "resources": [
+   "wait 'path[$(touch m)]'"
+  ],
+  "directories": []
+ },
+ {
+  "command": "umask 'path[$(touch m)]'",
+  "resources": [
+   "umask 'path[$(touch m)]'"
+  ],
+  "directories": []
+ },
+ {
+  "command": "print -f %d 'path[$(touch m)]'",
+  "resources": [
+   "print -f %d 'path[$(touch m)]'"
+  ],
+  "directories": []
+ },
+ {
+  "command": "=touch m",
+  "resources": [
+   "=touch m"
+  ],
+  "directories": []
+ },
+ {
+  "command": "- touch m",
+  "resources": [
+   "- touch m"
+  ],
+  "directories": []
+ },
+ {
+  "command": "/usr/bin/t?uch m",
+  "resources": [
+   "/usr/bin/t?uch m"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo /nonexistent | read PATH; touch m",
+  "resources": [
+   "echo /nonexistent",
+   "read PATH",
+   "touch m"
+  ],
+  "directories": []
+ },
+ {
+  "command": "read PATH <<<'/nonexistent'; touch m",
+  "resources": [
+   "read PATH <<<'/nonexistent'",
+   "touch m"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo HEAD~1 HEAD^ a^2 >m",
+  "resources": [
+   "echo HEAD~1 HEAD^ a^2 >m"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo x | cd /tmp; pwd >m",
+  "resources": [
+   "echo x",
+   "pwd >m"
+  ],
+  "directories": [
+   "/tmp"
+  ]
+ },
+ {
+  "command": "echo x | read PATH",
+  "resources": [
+   "echo x",
+   "read PATH"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo x | cd /tmp",
+  "resources": [
+   "echo x"
+  ],
+  "directories": [
+   "/tmp"
+  ]
+ },
+ {
+  "command": "CDPATH=/ cd tmp && ls",
+  "resources": [
+   "ls"
+  ],
+  "directories": [
+   "tmp"
+  ]
+ },
+ {
+  "command": "CDPATH=/; cd tmp && ls",
+  "resources": [
+   "ls"
+  ],
+  "directories": [
+   "tmp"
+  ]
+ },
+ {
+  "command": "export CDPATH=/; cd tmp && ls",
+  "resources": [
+   "ls"
+  ],
+  "directories": [
+   "tmp"
+  ]
+ },
+ {
+  "command": "if [ a ] { rm x }",
+  "opaque": "compound-command"
+ },
+ {
+  "command": "if true; { rm x }",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "if [ a ]; { rm x }",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "while (true) { rm x; break }",
+  "opaque": "compound-command"
+ },
+ {
+  "command": "typeset -x 'PATH=x'",
+  "resources": [],
+  "directories": []
+ },
+ {
+  "command": "export 'GIT_SSH_COMMAND=x'; git fetch",
+  "resources": [
+   "git fetch"
+  ],
+  "directories": []
+ },
+ {
+  "command": "integer i='a[$(rm y)]'; echo ok",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "git diff HEAD~1",
+  "resources": [
+   "git diff HEAD~1"
+  ],
+  "directories": []
+ },
+ {
+  "command": "git diff HEAD~1 --stat",
+  "resources": [
+   "git diff HEAD~1 --stat"
+  ],
+  "directories": []
+ },
+ {
+  "command": "git log --oneline -5",
+  "resources": [
+   "git log --oneline -5"
+  ],
+  "directories": []
+ },
+ {
+  "command": "git log -1 --format='%h %s'",
+  "resources": [
+   "git log -1 --format='%h %s'"
+  ],
+  "directories": []
+ },
+ {
+  "command": "git log --format=\"%h %s\" -3",
+  "resources": [
+   "git log --format=\"%h %s\" -3"
+  ],
+  "directories": []
+ },
+ {
+  "command": "git show HEAD^",
+  "resources": [
+   "git show HEAD^"
+  ],
+  "directories": []
+ },
+ {
+  "command": "git show 'stash@{0}'",
+  "resources": [
+   "git show 'stash@{0}'"
+  ],
+  "directories": []
+ },
+ {
+  "command": "git stash show -p 'stash@{0}'",
+  "resources": [
+   "git stash show -p 'stash@{0}'"
+  ],
+  "directories": []
+ },
+ {
+  "command": "git status --short",
+  "resources": [
+   "git status --short"
+  ],
+  "directories": []
+ },
+ {
+  "command": "git grep -n 'foo bar'",
+  "resources": [
+   "git grep -n 'foo bar'"
+  ],
+  "directories": []
+ },
+ {
+  "command": "git grep -n TODO -- src",
+  "resources": [
+   "git grep -n TODO -- src"
+  ],
+  "directories": []
+ },
+ {
+  "command": "grep -rn 'needle' src",
+  "resources": [
+   "grep -rn 'needle' src"
+  ],
+  "directories": []
+ },
+ {
+  "command": "grep -rn needle .",
+  "resources": [
+   "grep -rn needle ."
+  ],
+  "directories": []
+ },
+ {
+  "command": "ls",
+  "resources": [
+   "ls"
+  ],
+  "directories": []
+ },
+ {
+  "command": "ls -la src",
+  "resources": [
+   "ls -la src"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cat README.md",
+  "resources": [
+   "cat README.md"
+  ],
+  "directories": []
+ },
+ {
+  "command": "head -n 20 src/index.ts",
+  "resources": [
+   "head -n 20 src/index.ts"
+  ],
+  "directories": []
+ },
+ {
+  "command": "wc -l src/*.ts",
+  "resources": [
+   "wc -l src/*.ts"
+  ],
+  "directories": []
+ },
+ {
+  "command": "sed -n '1,20p' src/run.ts",
+  "resources": [
+   "sed -n '1,20p' src/run.ts"
+  ],
+  "directories": []
+ },
+ {
+  "command": "find . -name '*.ts'",
+  "resources": [
+   "find . -name '*.ts'"
+  ],
+  "directories": []
+ },
+ {
+  "command": "find src -type f -name '*.test.ts'",
+  "resources": [
+   "find src -type f -name '*.test.ts'"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cd src && bun test",
+  "resources": [
+   "bun test"
+  ],
+  "directories": [
+   "src"
+  ]
+ },
+ {
+  "command": "cd test && ls && cat run.test.ts",
+  "resources": [
+   "ls",
+   "cat run.test.ts"
+  ],
+  "directories": [
+   "test"
+  ]
+ },
+ {
+  "command": "ls | wc -l",
+  "resources": [
+   "ls",
+   "wc -l"
+  ],
+  "directories": []
+ },
+ {
+  "command": "git log -3 > /tmp/log.txt",
+  "resources": [
+   "git log -3 > /tmp/log.txt"
+  ],
+  "directories": []
+ },
+ {
+  "command": "git status 2>&1 | head -5",
+  "resources": [
+   "git status 2>&1",
+   "head -5"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cat .env",
+  "resources": [
+   "cat .env"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cat ./config/.env.local",
+  "resources": [
+   "cat ./config/.env.local"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cat .git/config",
+  "resources": [
+   "cat .git/config"
+  ],
+  "directories": []
+ },
+ {
+  "command": "head -c 100 id_rsa",
+  "resources": [
+   "head -c 100 id_rsa"
+  ],
+  "directories": []
+ },
+ {
+  "command": "ls\tsrc",
+  "resources": [
+   "ls\tsrc"
+  ],
+  "directories": []
+ },
+ {
+  "command": "ls\r",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "echo é",
+  "resources": [
+   "echo é"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a & echo b",
+  "resources": [
+   "echo a",
+   "echo b"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a |& cat",
+  "resources": [
+   "echo a",
+   "cat"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cd src | ls",
+  "resources": [
+   "ls"
+  ],
+  "directories": [
+   "src"
+  ]
+ },
+ {
+  "command": "cd src; rm x",
+  "resources": [
+   "rm x"
+  ],
+  "directories": [
+   "src"
+  ]
+ },
+ {
+  "command": "cd src || ls",
+  "resources": [
+   "ls"
+  ],
+  "directories": [
+   "src"
+  ]
+ },
+ {
+  "command": "cd -P src && ls",
+  "resources": [
+   "ls"
+  ],
+  "directories": [
+   "src"
+  ]
+ },
+ {
+  "command": "cd && ls",
+  "resources": [
+   "cd",
+   "ls"
+  ],
+  "directories": []
+ },
+ {
+  "command": "pushd src && ls",
+  "resources": [
+   "ls"
+  ],
+  "directories": [
+   "src"
+  ]
+ },
+ {
+  "command": "cd src >x && ls",
+  "resources": [
+   "ls"
+  ],
+  "directories": [
+   "src"
+  ]
+ },
+ {
+  "command": "cd 'src' && ls",
+  "resources": [
+   "ls"
+  ],
+  "directories": [
+   "src"
+  ]
+ },
+ {
+  "command": "ls > .agents/hooks.json",
+  "resources": [
+   "ls > .agents/hooks.json"
+  ],
+  "directories": []
+ },
+ {
+  "command": "ls > .AGENTS/HOOKS.JSON",
+  "resources": [
+   "ls > .AGENTS/HOOKS.JSON"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo x >> _agent/plugins.json",
+  "resources": [
+   "echo x >> _agent/plugins.json"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cat < .env",
+  "resources": [
+   "cat < .env"
+  ],
+  "directories": []
+ },
+ {
+  "command": "ls 2> /tmp/err",
+  "resources": [
+   "ls 2> /tmp/err"
+  ],
+  "directories": []
+ },
+ {
+  "command": "ls 3> x",
+  "resources": [
+   "ls 3> x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "ls &> x",
+  "resources": [
+   "ls &> x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "ls >| x",
+  "resources": [
+   "ls >| x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "ls <> x",
+  "resources": [
+   "ls <> x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "ls >x",
+  "resources": [
+   "ls >x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "ls 2>x",
+  "resources": [
+   "ls 2>x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a>b",
+  "resources": [
+   "echo a>b"
+  ],
+  "directories": []
+ },
+ {
+  "command": "git log -1 2>&1",
+  "resources": [
+   "git log -1 2>&1"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo hi >&2",
+  "resources": [
+   "echo hi >&2"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo hi >&2x",
+  "resources": [
+   "echo hi >&2x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo ${HOME}",
+  "resources": [
+   "echo ${HOME}"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo $HOME",
+  "resources": [
+   "echo $HOME"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo `id`",
+  "resources": [
+   "echo `id`",
+   "id"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo $(id)",
+  "resources": [
+   "echo $(id)",
+   "id"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo \"$HOME\"",
+  "resources": [
+   "echo \"$HOME\""
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo \"a!b\"",
+  "resources": [
+   "echo \"a!b\""
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo 'a\\b'",
+  "resources": [
+   "echo 'a\\b'"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo ~",
+  "resources": [
+   "echo ~"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo ~root",
+  "resources": [
+   "echo ~root"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a~b",
+  "resources": [
+   "echo a~b"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo -~",
+  "resources": [
+   "echo -~"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo {a,b}",
+  "resources": [
+   "echo {a,b}"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo [ab]",
+  "resources": [
+   "echo [ab]"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a#b",
+  "resources": [
+   "echo a#b"
+  ],
+  "directories": []
+ },
+ {
+  "command": "ls # comment",
+  "resources": [
+   "ls"
+  ],
+  "directories": []
+ },
+ {
+  "command": "env ls",
+  "resources": [
+   "env ls"
+  ],
+  "directories": []
+ },
+ {
+  "command": "sudo ls",
+  "resources": [
+   "sudo ls"
+  ],
+  "directories": []
+ },
+ {
+  "command": "xargs ls",
+  "resources": [
+   "xargs ls"
+  ],
+  "directories": []
+ },
+ {
+  "command": "nohup ls",
+  "resources": [
+   "nohup ls"
+  ],
+  "directories": []
+ },
+ {
+  "command": "nice ls",
+  "resources": [
+   "nice ls"
+  ],
+  "directories": []
+ },
+ {
+  "command": "timeout 5 ls",
+  "resources": [
+   "timeout 5 ls"
+  ],
+  "directories": []
+ },
+ {
+  "command": "command ls",
+  "resources": [
+   "command ls"
+  ],
+  "directories": []
+ },
+ {
+  "command": "builtin echo",
+  "resources": [
+   "builtin echo"
+  ],
+  "directories": []
+ },
+ {
+  "command": "exec ls",
+  "resources": [
+   "exec ls"
+  ],
+  "directories": []
+ },
+ {
+  "command": "time ls",
+  "resources": [
+   "time ls"
+  ],
+  "directories": []
+ },
+ {
+  "command": "noglob ls",
+  "resources": [
+   "noglob ls"
+  ],
+  "directories": []
+ },
+ {
+  "command": "source x.sh",
+  "resources": [
+   "source x.sh"
+  ],
+  "directories": []
+ },
+ {
+  "command": ". x.sh",
+  "resources": [
+   ". x.sh"
+  ],
+  "directories": []
+ },
+ {
+  "command": "eval ls",
+  "resources": [
+   "eval ls"
+  ],
+  "directories": []
+ },
+ {
+  "command": "alias ls=rm",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "which ls",
+  "resources": [
+   "which ls"
+  ],
+  "directories": []
+ },
+ {
+  "command": "type ls",
+  "resources": [
+   "type ls"
+  ],
+  "directories": []
+ },
+ {
+  "command": "./script.sh",
+  "resources": [
+   "./script.sh"
+  ],
+  "directories": []
+ },
+ {
+  "command": "../bin/tool -x",
+  "resources": [
+   "../bin/tool -x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "bun test",
+  "resources": [
+   "bun test"
+  ],
+  "directories": []
+ },
+ {
+  "command": "bun run check",
+  "resources": [
+   "bun run check"
+  ],
+  "directories": []
+ },
+ {
+  "command": "npm test",
+  "resources": [
+   "npm test"
+  ],
+  "directories": []
+ },
+ {
+  "command": "npx tsc --noEmit",
+  "resources": [
+   "npx tsc --noEmit"
+  ],
+  "directories": []
+ },
+ {
+  "command": "python3 -c 'print(1)'",
+  "resources": [
+   "python3 -c 'print(1)'"
+  ],
+  "directories": []
+ },
+ {
+  "command": "sh -c 'rm -rf x'",
+  "resources": [
+   "sh -c 'rm -rf x'"
+  ],
+  "directories": []
+ },
+ {
+  "command": "a=1 ls",
+  "resources": [
+   "a=1 ls"
+  ],
+  "directories": []
+ },
+ {
+  "command": "ls;",
+  "resources": [
+   "ls"
+  ],
+  "directories": []
+ },
+ {
+  "command": "ls ;; ls",
+  "resources": [
+   "ls",
+   "ls"
+  ],
+  "directories": []
+ },
+ {
+  "command": "; ls",
+  "resources": [
+   "ls"
+  ],
+  "directories": []
+ },
+ {
+  "command": "ls &&",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "ls |",
+  "opaque": "invalid-structure"
+ },
+ {
+  "command": "ls\n\nls",
+  "resources": [
+   "ls",
+   "ls"
+  ],
+  "directories": []
+ },
+ {
+  "command": "ls &&\nls",
+  "resources": [
+   "ls",
+   "ls"
+  ],
+  "directories": []
+ },
+ {
+  "command": "true && false || echo x",
+  "resources": [
+   "true",
+   "false",
+   "echo x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo \"\"",
+  "resources": [
+   "echo \"\""
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo ''",
+  "resources": [
+   "echo ''"
+  ],
+  "directories": []
+ },
+ {
+  "command": "git commit -m 'fix: a && b'",
+  "resources": [
+   "git commit -m 'fix: a && b'"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo 'it''s'",
+  "resources": [
+   "echo 'it''s'"
+  ],
+  "directories": []
+ },
+ {
+  "command": "ls *.ts",
+  "resources": [
+   "ls *.ts"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cat *.pem",
+  "resources": [
+   "cat *.pem"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cat .e*",
+  "resources": [
+   "cat .e*"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cat src/*",
+  "resources": [
+   "cat src/*"
+  ],
+  "directories": []
+ },
+ {
+  "command": "ls -- -x",
+  "resources": [
+   "ls -- -x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo --",
+  "resources": [
+   "echo --"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo =x",
+  "resources": [
+   "echo =x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a=b",
+  "resources": [
+   "echo a=b"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo a:b@c%d+e,f",
+  "resources": [
+   "echo a:b@c%d+e,f"
+  ],
+  "directories": []
+ },
+ {
+  "command": "git -C ../other status",
+  "resources": [
+   "git -C ../other status"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cd .. && ls",
+  "resources": [
+   "ls"
+  ],
+  "directories": [
+   ".."
+  ]
+ },
+ {
+  "command": "cd ../.. && ls",
+  "resources": [
+   "ls"
+  ],
+  "directories": [
+   "../.."
+  ]
+ },
+ {
+  "command": "cd src && cd .. && ls",
+  "resources": [
+   "ls"
+  ],
+  "directories": [
+   "src",
+   ".."
+  ]
+ },
+ {
+  "command": "pushd .agents && pushd /tmp && pushd 2>&1 && echo x > hooks.json",
+  "resources": [
+   "pushd 2>&1",
+   "echo x > hooks.json"
+  ],
+  "directories": [
+   ".agents",
+   "/tmp"
+  ]
+ },
+ {
+  "command": "cd src 2>&1 && ls",
+  "resources": [
+   "ls"
+  ],
+  "directories": [
+   "src"
+  ]
+ },
+ {
+  "command": "cd src >&2 && ls",
+  "resources": [
+   "ls"
+  ],
+  "directories": [
+   "src"
+  ]
+ },
+ {
+  "command": "''=ls",
+  "resources": [
+   "''=ls"
+  ],
+  "directories": []
+ },
+ {
+  "command": "\"\"=ls x",
+  "resources": [
+   "\"\"=ls x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo ''=x",
+  "resources": [
+   "echo ''=x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo first > one | cat",
+  "resources": [
+   "echo first > one",
+   "cat"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo first >&2 | cat",
+  "resources": [
+   "echo first >&2",
+   "cat"
+  ],
+  "directories": []
+ },
+ {
+  "command": "ls | cat < x",
+  "resources": [
+   "ls",
+   "cat < x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "ls > a > b",
+  "resources": [
+   "ls > a > b"
+  ],
+  "directories": []
+ },
+ {
+  "command": "ls 2> a 2>&1",
+  "resources": [
+   "ls 2> a 2>&1"
+  ],
+  "directories": []
+ },
+ {
+  "command": "/usr/bin/env ls",
+  "resources": [
+   "/usr/bin/env ls"
+  ],
+  "directories": []
+ },
+ {
+  "command": "ENV ls",
+  "resources": [
+   "ENV ls"
+  ],
+  "directories": []
+ },
+ {
+  "command": "NoHup ls",
+  "resources": [
+   "NoHup ls"
+  ],
+  "directories": []
+ },
+ {
+  "command": "Set-Location /etc",
+  "resources": [
+   "Set-Location /etc"
+  ],
+  "directories": []
+ },
+ {
+  "command": "echo \"NULLCMD\"",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "echo 'NULL''CMD'",
+  "opaque": "dynamic-execution"
+ },
+ {
+  "command": "ls **/x",
+  "resources": [
+   "ls **/x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cat src/*/x.ts",
+  "resources": [
+   "cat src/*/x.ts"
+  ],
+  "directories": []
+ },
+ {
+  "command": "compadd x",
+  "resources": [
+   "compadd x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "compset -P x",
+  "resources": [
+   "compset -P x"
+  ],
+  "directories": []
+ },
+ {
+  "command": "git show @~1",
+  "resources": [
+   "git show @~1"
+  ],
+  "directories": []
+ },
+ {
+  "command": "git show @^",
+  "resources": [
+   "git show @^"
+  ],
+  "directories": []
+ },
+ {
+  "command": "grep -rn 'e.key' src",
+  "resources": [
+   "grep -rn 'e.key' src"
+  ],
+  "directories": []
+ },
+ {
+  "command": "jq '.key' package.json",
+  "resources": [
+   "jq '.key' package.json"
+  ],
+  "directories": []
+ },
+ {
+  "command": "rg 'id_rsa' .",
+  "resources": [
+   "rg 'id_rsa' ."
+  ],
+  "directories": []
+ },
+ {
+  "command": "wc -l *",
+  "resources": [
+   "wc -l *"
+  ],
+  "directories": []
+ },
+ {
+  "command": "grep -n foo *",
+  "resources": [
+   "grep -n foo *"
+  ],
+  "directories": []
+ },
+ {
+  "command": "du -sh *",
+  "resources": [
+   "du -sh *"
+  ],
+  "directories": []
+ },
+ {
+  "command": "find . -name '*'",
+  "resources": [
+   "find . -name '*'"
+  ],
+  "directories": []
+ },
+ {
+  "command": "git diff HEAD 2>/dev/null",
+  "resources": [
+   "git diff HEAD 2>/dev/null"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cat */.ENV",
+  "resources": [
+   "cat */.ENV"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cp a .agents/hooks.json",
+  "resources": [
+   "cp a .agents/hooks.json"
+  ],
+  "directories": []
+ },
+ {
+  "command": "mv x .AGENTS",
+  "resources": [
+   "mv x .AGENTS"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cat .GIT/config",
+  "resources": [
+   "cat .GIT/config"
+  ],
+  "directories": []
+ },
+ {
+  "command": "cat .git/CONFIG",
+  "resources": [
+   "cat .git/CONFIG"
+  ],
+  "directories": []
+ }
+]

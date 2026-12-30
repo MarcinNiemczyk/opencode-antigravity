@@ -1,0 +1,11 @@
+{
+  "mode": "auto",
+  "stuckMode": true,
+  "turns": [
+    [
+      {
+        "say": "ok"
+      }
+    ]
+  ]
+}

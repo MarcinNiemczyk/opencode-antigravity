@@ -1,0 +1,18 @@
+{
+  "turns": [
+    [
+      {
+        "edit": "notes.md",
+        "content": "hi\n"
+      },
+      {
+        "say": "Wrote notes.md."
+      }
+    ],
+    [
+      {
+        "say": "Couldn't write notes.md."
+      }
+    ]
+  ]
+}

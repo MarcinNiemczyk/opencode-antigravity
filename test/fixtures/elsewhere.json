@@ -1,0 +1,27 @@
+{
+  "turns": [
+    [
+      {
+        "tool": {
+          "name": "invoke_subagent",
+          "kind": "other",
+          "title": "Run invoke_subagent",
+          "rawInput": {
+            "Subagents": [
+              {
+                "Prompt": "x",
+                "Role": "r",
+                "TypeName": "self",
+                "Workspace": "/etc"
+              }
+            ]
+          }
+        },
+        "ask": false
+      },
+      {
+        "say": "Done."
+      }
+    ]
+  ]
+}

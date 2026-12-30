@@ -1,0 +1,21 @@
+{
+  "turns": [
+    [
+      {
+        "tool": {
+          "name": "update_steps",
+          "kind": "other",
+          "title": "Run update_steps"
+        },
+        "ask": false
+      },
+      {
+        "read": "a.txt",
+        "ask": false
+      },
+      {
+        "say": "Done."
+      }
+    ]
+  ]
+}

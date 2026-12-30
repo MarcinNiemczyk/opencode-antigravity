@@ -1,0 +1,20 @@
+{
+  "turns": [
+    [
+      {
+        "raw": {
+          "sessionUpdate": "current_mode_update",
+          "currentModeId": {
+            "x": 1
+          }
+        }
+      },
+      {
+        "sleep": 200
+      },
+      {
+        "say": "Done."
+      }
+    ]
+  ]
+}

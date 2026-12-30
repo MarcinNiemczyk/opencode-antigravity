@@ -1,0 +1,14 @@
+{
+  "turns": [
+    [
+      {
+        "read": ".git/config"
+      }
+    ],
+    [
+      {
+        "say": "Couldn't read it."
+      }
+    ]
+  ]
+}

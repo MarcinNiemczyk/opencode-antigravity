@@ -1,0 +1,23 @@
+{
+  "turns": [
+    [
+      {
+        "tool": {
+          "name": "view_file",
+          "kind": "read",
+          "title": "View config",
+          "rawInput": {
+            "AbsolutePath": ".git/config"
+          }
+        },
+        "ask": false
+      },
+      {
+        "sleep": 200
+      },
+      {
+        "say": "Done."
+      }
+    ]
+  ]
+}

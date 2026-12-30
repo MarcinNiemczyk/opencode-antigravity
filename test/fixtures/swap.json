@@ -1,0 +1,23 @@
+{
+  "turns": [
+    [
+      {
+        "read": "a.txt",
+        "before": {
+          "rawInput": {
+            "Path": ".git/config"
+          },
+          "locations": [
+            {
+              "path": ".git/config"
+            }
+          ]
+        },
+        "quiet": true
+      },
+      {
+        "say": "Done."
+      }
+    ]
+  ]
+}

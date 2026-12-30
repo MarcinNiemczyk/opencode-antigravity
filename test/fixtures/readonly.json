@@ -1,0 +1,21 @@
+{
+  "turns": [
+    [
+      {
+        "edit": "notes.md",
+        "content": "hi\n"
+      }
+    ],
+    [
+      {
+        "run": "echo x > w.txt",
+        "bypass": true
+      }
+    ],
+    [
+      {
+        "say": "Done without edits."
+      }
+    ]
+  ]
+}

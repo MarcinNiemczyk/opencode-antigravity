@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test"
 import { readFileSync } from "node:fs"
 import path from "node:path"
-import { agyArgs, parseEvent, parseModels, pickModel, quota, readOnlySettings, writeSettings } from "../src/agy.ts"
+import { acpArgs, parseAnswer, parseModels, pickModel, promptText, quota, runSettings } from "../src/agy.ts"
 
 const models = parseModels(readFileSync(path.join(import.meta.dir, "fixtures", "models.txt"), "utf8"))
 const pick = (model: string, effort?: "low" | "max", allowOtherModels = false) =>
@@ -29,70 +29,50 @@ describe("models", () => {
 })
 
 describe("settings", () => {
-  test("read-only runs deny every command, write and MCP call, on the first run and on every follow-up", () => {
-    expect(readOnlySettings()).toEqual({ agentMode: "", permissions: { deny: ["command(*)", "write_file(*)", "mcp(*)"] } })
-    const settings = ["--settings", JSON.stringify(readOnlySettings())]
-    const first = agyArgs({ prompt: "/model review", model: "gemini-4-neon-high" })
-    const resumed = agyArgs({ prompt: "more", model: "gemini-4-neon-high", conversation: "c1" })
-    expect(first).toEqual([
-      "-p",
-      "/model review",
-      "--output-format",
-      "stream-json",
-      "--model",
-      "gemini-4-neon-high",
-      "--disable-slash-commands",
-      ...settings,
+  test("a run denies MCP tools, file writes unless it may edit, and each hidden file by exact path, and allows nothing", () => {
+    expect(runSettings({})).toEqual({ agentMode: "", permissions: { deny: ["write_file(*)", "mcp(*)"] } })
+    expect(runSettings({ write: true }, ["/repo/.env", "/repo/sub/.env.local"]).permissions.deny).toEqual([
+      "mcp(*)",
+      "read_file(/repo/.env)",
+      "read_file(/repo/sub/.env.local)",
     ])
-    expect(resumed).toEqual(expect.arrayContaining([...settings, "--conversation", "c1"]))
   })
 
-  test("write runs may write only under the project root, run commands only in the sandbox and only when granted, and never call MCP", () => {
-    const write = agyArgs({ prompt: "fix", model: "m", write: { root: "/repo", commands: true }, schema: { type: "object" } })
-    expect(write.slice(6)).toEqual([
-      "--disable-slash-commands",
-      "--settings",
-      '{"agentMode":"","toolPermission":"proceed-in-sandbox","allowNonWorkspaceAccess":false,"permissions":{"allow":["write_file(/repo)"],"deny":["mcp(*)"]}}',
+  test("a path agy's rules would read as a pattern fails the run instead of going unprotected", () => {
+    for (const file of ["/repo/a).env", "/repo/[id]/.env", "/repo/*.pem", "/repo/a,b/.env", "/repo/x\\y.key"])
+      expect(() => runSettings({}, [file])).toThrow(/Can't keep Gemini out of/)
+  })
+
+  test("agy reads the run's settings folder, read-only runs go in its sandbox, and folders join the workspace", () => {
+    expect(acpArgs({}, "opencode-1", ["/shots", "/repo/.git"])).toEqual([
+      "acp",
+      "--cli_dir_name",
+      "opencode-1",
       "--sandbox",
-      "--json-schema",
-      '{"type":"object"}',
-    ])
-    expect(agyArgs({ prompt: "fix", model: "m", write: { root: "/repo", commands: false }, conversation: "c1" })).toEqual(
-      expect.arrayContaining([
-        "--settings",
-        '{"agentMode":"","toolPermission":"proceed-in-sandbox","allowNonWorkspaceAccess":false,"permissions":{"allow":["write_file(/repo)"],"deny":["command(*)","mcp(*)"]}}',
-        "--conversation",
-        "c1",
-      ]),
-    )
-  })
-
-  test("secret files are denied by exact path in read-only and write runs, and folders join the workspace", () => {
-    const secrets = ["/repo/.env", "/repo/sub/.env.local"]
-    const denies = ["read_file(/repo/.env)", "read_file(/repo/sub/.env.local)"]
-    expect(readOnlySettings(secrets).permissions.deny).toEqual(["command(*)", "write_file(*)", "mcp(*)", ...denies])
-    expect(writeSettings({ root: "/repo", commands: true }, secrets).permissions.deny).toEqual(["mcp(*)", ...denies])
-    expect(agyArgs({ prompt: "look", model: "m", folders: ["/shots", "/diff"] }).slice(9)).toEqual([
       "--add-dir",
       "/shots",
       "--add-dir",
-      "/diff",
+      "/repo/.git",
     ])
+    expect(acpArgs({ write: true }, "opencode-1")).toEqual(["acp", "--cli_dir_name", "opencode-1"])
+  })
+
+  test("the prompt tells read-only runs about the sandbox and carries the schema", () => {
+    expect(promptText({ prompt: "/schedule fix it", write: true })).toBe(
+      "OpenCode checks each command and file edit against the user's permission rules. Check on background commands with manage_task status, not schedule. Don't start subagents.\n\n/schedule fix it",
+    )
+    expect(promptText({ prompt: "look", schema: { type: "object" } })).toBe(
+      `Commands run in a read-only sandbox. Do not request BypassSandbox. File edits are off. Check on background commands with manage_task status, not schedule. Don't start subagents.\n\nlook\n\nWhen you are done, reply with only a JSON value matching this JSON Schema, no other text:\n{"type":"object"}`,
+    )
   })
 })
 
-describe("stream", () => {
-  test("parses known events and ignores unknown ones", () => {
-    expect(parseEvent('{"event":"init","conversation_id":"c1","init":{"cwd":"/x"}}')).toEqual({ event: "init", conversation_id: "c1" })
-    expect(parseEvent('{"event":"future_thing"}')).toBeUndefined()
-    expect(parseEvent("not json")).toBeUndefined()
-  })
-
-  test("null optional fields don't drop an event", () => {
-    expect(parseEvent('{"event":"result","result":{"status":"SUCCESS","response":"ok","error":null,"denied_actions":null}}')).toEqual({
-      event: "result",
-      result: { status: "SUCCESS", response: "ok", error: null, denied_actions: null },
-    })
+describe("answers", () => {
+  test("JSON parses with or without a code fence, and prose doesn't", () => {
+    expect(parseAnswer('{"a":1}')).toEqual({ data: { a: 1 } })
+    expect(parseAnswer('```json\n{"a":1}\n```\n')).toEqual({ data: { a: 1 } })
+    expect(parseAnswer("```\nnull\n```")).toEqual({ data: null })
+    expect(parseAnswer("Here it is: {}")).toBeUndefined()
   })
 
   test("quota errors carry the reset time when agy gives a valid one, in any case, and never throw", () => {

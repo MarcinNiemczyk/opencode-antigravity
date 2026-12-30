@@ -1,0 +1,13 @@
+{
+  "turns": [
+    [
+      {
+        "read": ".env",
+        "agyDeny": true
+      },
+      {
+        "say": "Couldn't read .env."
+      }
+    ]
+  ]
+}

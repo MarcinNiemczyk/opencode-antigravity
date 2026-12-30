@@ -1,0 +1,25 @@
+{
+  "turns": [
+    [
+      {
+        "tool": {
+          "name": "schedule",
+          "kind": "other",
+          "title": "Run schedule",
+          "rawInput": {
+            "DurationSeconds": 600,
+            "Prompt": "later"
+          }
+        },
+        "ask": false,
+        "open": true
+      },
+      {
+        "sleep": 300
+      },
+      {
+        "say": "Done."
+      }
+    ]
+  ]
+}

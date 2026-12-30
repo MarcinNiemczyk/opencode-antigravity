@@ -1,0 +1,13 @@
+{
+  "turns": [
+    [
+      {
+        "read": "/etc/hosts",
+        "force": true
+      },
+      {
+        "say": "Done."
+      }
+    ]
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "turns": [
+    [
+      {
+        "run": "git status"
+      }
+    ]
+  ]
+}

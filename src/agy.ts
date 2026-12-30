@@ -1,4 +1,6 @@
 import { Schema } from "effect"
+import { homedir } from "node:os"
+import path from "node:path"
 
 export const EFFORTS = ["low", "medium", "high", "xhigh", "max"] as const
 export type Effort = (typeof EFFORTS)[number]
@@ -65,149 +67,84 @@ export function pickModel(
   return effort ? `${model.family}-${effort}` : model.family
 }
 
-/**
- * Per-run settings for a read-only run. Deny beats every allow and every mode, and no command is safe to allow: agy
- * prefix-matches through file redirects, so even `command(git diff)` would allow `git diff > file`.
- * https://antigravity.google/docs/permissions https://antigravity.google/docs/cli/headless#permissions-in-headless-mode
- */
-export function readOnlySettings(secrets: readonly string[] = []) {
-  return {
-    agentMode: "",
-    permissions: { deny: ["command(*)", "write_file(*)", "mcp(*)", ...secrets.map(readFile)] },
-  }
-}
-
-const readFile = (file: string) => `read_file(${file})`
-
-export interface Grant {
-  readonly root: string
-  readonly commands: boolean
-}
+// Characters agy's rules read as patterns or syntax, so a rule naming a path with them may not match that path.
+const RULE_SYNTAX = /[()*?[\]{},\\\n\r]/
 
 /**
- * Per-run settings for a write run. `write_file(<dir>)` grants that directory recursively and must be absolute with the
- * sandbox on; writes anywhere else stay unlisted, so headless soft-denies them. A `command` allow would also cover
- * commands run outside the sandbox, so commands get `proceed-in-sandbox` instead: sandboxed ones run, the rest ask and
- * are soft-denied. Pinning the default mode keeps `auto` from approving unsandboxed commands on accounts that have it.
- * The user's own rules merge in: their denies still win, and their allows still apply.
- * https://antigravity.google/docs/permissions https://antigravity.google/docs/cli/reference
+ * The settings of one run, which agy reads from its own folder (`--cli_dir_name`) instead of the user's settings, so
+ * the user's allow rules can't approve anything on their own. No allows: every command and edit asks, and the plugin
+ * passes each ask to OpenCode. Pinning the default mode keeps `auto` from approving actions. `hidden` files are denied
+ * by exact path, since agy's `read_file` ignores .gitignore and reads ordinary-named files without asking.
+ * https://antigravity.google/docs/permissions
  */
-export function writeSettings(grant: Grant, secrets: readonly string[] = []) {
-  return {
-    agentMode: "",
-    toolPermission: "proceed-in-sandbox",
-    allowNonWorkspaceAccess: false,
-    permissions: {
-      allow: [`write_file(${grant.root})`],
-      deny: [...(grant.commands ? [] : ["command(*)"]), "mcp(*)", ...secrets.map(readFile)],
-    },
-  }
+export function runSettings(brief: Pick<Brief, "write">, hidden: readonly string[] = []) {
+  const unsafe = hidden.find((file) => RULE_SYNTAX.test(file))
+  if (unsafe)
+    throw new Error(
+      `Can't keep Gemini out of ${unsafe}: Antigravity's deny rules can't name a path with ( ) * ? [ ] { } , or \\ in it. Rename it, or start OpenCode in a folder without it.`,
+    )
+  const deny = [...(brief.write ? [] : ["write_file(*)"]), "mcp(*)", ...hidden.map((file) => `read_file(${file})`)]
+  return { agentMode: "", permissions: { deny } }
 }
 
 export interface Brief {
   readonly prompt: string
   readonly model: string
-  readonly write?: Grant
+  readonly write?: boolean
   readonly folders?: readonly string[]
   readonly schema?: unknown
   readonly conversation?: string
 }
 
-export const settingsJson = (brief: Brief, secrets: readonly string[] = []) =>
-  JSON.stringify(brief.write ? writeSettings(brief.write, secrets) : readOnlySettings(secrets))
+/** agy's data folder; each run's settings folder goes in it. */
+export const agyData = (home = homedir()) => path.join(home, ".gemini", "antigravity-cli")
 
 /**
- * `settings` is the JSON or a file holding it. --settings is never saved, so a follow-up that leaves it out runs with
- * the user's own settings: pass it every time.
+ * `name` is the run's settings folder in agy's data folder. A resume without it runs with the user's own settings:
+ * pass it every time. A read-only run's commands go in agy's sandbox, which can't write in the project.
  */
-export function agyArgs(brief: Brief, settings = settingsJson(brief)) {
+export function acpArgs(brief: Pick<Brief, "write">, name: string, dirs: readonly string[] = []) {
   return [
-    "-p",
-    brief.prompt,
-    "--output-format",
-    "stream-json",
-    "--model",
-    brief.model,
-    "--disable-slash-commands",
-    "--settings",
-    settings,
-    ...(brief.folders ?? []).flatMap((folder) => ["--add-dir", folder]),
-    ...(brief.write ? ["--sandbox"] : []),
-    ...(brief.schema === undefined ? [] : ["--json-schema", JSON.stringify(brief.schema)]),
-    ...(brief.conversation ? ["--conversation", brief.conversation] : []),
+    "acp",
+    "--cli_dir_name",
+    name,
+    ...(brief.write ? [] : ["--sandbox"]),
+    ...dirs.flatMap((dir) => ["--add-dir", dir]),
   ]
 }
 
-const optional = <S extends Schema.Constraint>(schema: S) => Schema.optionalKey(Schema.NullOr(schema))
-const text = optional(Schema.String)
-const count = optional(Schema.Number)
-
-const Usage = Schema.Struct({
-  input_tokens: count,
-  output_tokens: count,
-  thinking_tokens: count,
-  cache_read_tokens: count,
-})
-export type Usage = typeof Usage.Type
-
-const Event = Schema.Union([
-  Schema.Struct({ event: Schema.Literal("init"), conversation_id: text }),
-  Schema.Struct({
-    event: Schema.Literal("step_update"),
-    step_update: Schema.Struct({
-      conversation_id: text,
-      step_index: count,
-      state: text,
-      step_type: text,
-      tool_name: text,
-      tool_info: optional(
-        Schema.Struct({
-          parameters: optional(Schema.Record(Schema.String, Schema.Unknown)),
-          error: optional(Schema.Struct({ type: text, message: text })),
-        }),
-      ),
-      usage: optional(Usage),
-    }),
-  }),
-  Schema.Struct({
-    event: Schema.Literal("result"),
-    result: Schema.Struct({
-      conversation_id: text,
-      status: Schema.String,
-      response: text,
-      error: text,
-      structured_output: Schema.optionalKey(Schema.Unknown),
-      finished_reason: text,
-      denied_actions: optional(Schema.Array(Schema.Struct({ action: text, display_name: text }))),
-    }),
-  }),
-])
-export type Event = typeof Event.Type
-export type Result = Extract<Event, { event: "result" }>["result"]
-export type Step = Extract<Event, { event: "step_update" }>["step_update"]
-
-const decode = Schema.decodeUnknownOption(Schema.fromJsonString(Event))
-
-export function parseEvent(line: string): Event | undefined {
-  const event = decode(line)
-  return event._tag === "Some" ? event.value : undefined
+// ACP has no --json-schema, so the schema goes in the prompt and the answer is parsed from Gemini's last message.
+// The brief never comes first, so it can't start with one of agy's slash commands (/schedule, /swarm, /browser).
+export function promptText(brief: Pick<Brief, "prompt" | "write" | "schema">) {
+  return [
+    `${
+      brief.write
+        ? "OpenCode checks each command and file edit against the user's permission rules."
+        : "Commands run in a read-only sandbox. Do not request BypassSandbox. File edits are off."
+    } Check on background commands with manage_task status, not schedule. Don't start subagents.`,
+    "",
+    brief.prompt,
+    ...(brief.schema === undefined
+      ? []
+      : ["", `When you are done, reply with only a JSON value matching this JSON Schema, no other text:\n${JSON.stringify(brief.schema)}`]),
+  ].join("\n")
 }
 
-/**
- * What agy refused. A denied tool step ends in state ERROR with "permission check failed for <action> ..." while the run
- * still reports SUCCESS; `denied_actions` names actions headless couldn't prompt for, often the same ones.
- */
-export function deniedFrom(steps: readonly Step[], actions: Result["denied_actions"]) {
-  const fromSteps = steps.flatMap((step) => {
-    const message = step.tool_info?.error?.message?.split("\n")[0]?.trim()
-    return message?.startsWith("permission check failed") ? [message] : []
-  })
-  const fromActions = (actions ?? []).flatMap(({ action, display_name }) =>
-    action && !fromSteps.some((message) => message.startsWith(`permission check failed for ${action} `))
-      ? [display_name ? `${action} (${display_name})` : action]
-      : [],
-  )
-  return [...new Set([...fromSteps, ...fromActions])]
+export const followUp = (denials: readonly string[]) =>
+  `OpenCode's permission rules blocked: ${denials.join("; ")}. Do not retry or work around them. Continue the rest of the task, then give your final report.`
+
+export const STOP_TOOLS = "Stop using tools. Give your final report now."
+
+export const REPAIR = "Your last reply was not valid JSON. Reply with only the JSON value matching the schema, no other text."
+
+/** The JSON in Gemini's answer, with a Markdown code fence around it allowed. */
+export function parseAnswer(text: string): { readonly data: unknown } | undefined {
+  const fenced = /^```(?:json)?\s*\n([\s\S]*?)\n?```$/.exec(text.trim())?.[1]
+  try {
+    return { data: JSON.parse(fenced ?? text) }
+  } catch {
+    return undefined
+  }
 }
 
 /** agy's own error text, with its multi-line model list folded into one line. */

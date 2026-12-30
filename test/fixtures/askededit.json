@@ -1,0 +1,15 @@
+{
+  "turns": [
+    [
+      {
+        "edit": ".git/config",
+        "content": "x"
+      }
+    ],
+    [
+      {
+        "say": "Couldn't edit it."
+      }
+    ]
+  ]
+}

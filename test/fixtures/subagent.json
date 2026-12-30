@@ -1,0 +1,26 @@
+{
+  "turns": [
+    [
+      {
+        "tool": {
+          "name": "invoke_subagent",
+          "kind": "other",
+          "title": "Run invoke_subagent",
+          "rawInput": {
+            "Prompt": "look",
+            "Role": "r",
+            "TypeName": "self"
+          }
+        },
+        "ask": false,
+        "open": true
+      },
+      {
+        "sleep": 300
+      },
+      {
+        "say": "Done."
+      }
+    ]
+  ]
+}

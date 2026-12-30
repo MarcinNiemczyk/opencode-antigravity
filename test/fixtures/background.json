@@ -1,0 +1,24 @@
+{
+  "turns": [
+    [
+      {
+        "run": "sleep 1"
+      },
+      {
+        "tool": {
+          "name": "manage_task",
+          "kind": "other",
+          "title": "Check task",
+          "rawInput": {
+            "Action": "status",
+            "TaskId": "f6f6fa12-dae5-411e-87ea-53a7bc612af4/task-2"
+          }
+        },
+        "ask": false
+      },
+      {
+        "say": "Done."
+      }
+    ]
+  ]
+}

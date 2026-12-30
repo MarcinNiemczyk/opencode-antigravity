@@ -1,0 +1,32 @@
+{
+  "turns": [
+    [
+      {
+        "tool": {
+          "name": "list_dir",
+          "kind": "read",
+          "title": "List",
+          "rawInput": {
+            "DirectoryPath": "."
+          }
+        },
+        "ask": false
+      },
+      {
+        "tool": {
+          "name": "find_by_name",
+          "kind": "search",
+          "title": "Find",
+          "rawInput": {
+            "SearchDirectory": ".",
+            "Pattern": "*.ts"
+          }
+        },
+        "ask": false
+      },
+      {
+        "say": "Done."
+      }
+    ]
+  ]
+}

@@ -1,4 +1,10 @@
 {
- "stderr": "Error: authentication required. Run `agy` to sign in.\n",
- "exit": 1
+  "turns": [
+    [
+      {
+        "exit": 1,
+        "stderr": "Error: the language server crashed.\n"
+      }
+    ]
+  ]
 }

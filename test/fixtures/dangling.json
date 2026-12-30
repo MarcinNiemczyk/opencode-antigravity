@@ -1,0 +1,14 @@
+{
+  "turns": [
+    [
+      {
+        "run": "sleep 100",
+        "ask": false,
+        "open": true
+      },
+      {
+        "say": "Done."
+      }
+    ]
+  ]
+}

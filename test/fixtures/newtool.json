@@ -1,0 +1,27 @@
+{
+  "turns": [
+    [
+      {
+        "tool": {
+          "name": "notebook_edit",
+          "kind": "read",
+          "title": "Notebook",
+          "locations": [
+            {
+              "path": "a.txt"
+            }
+          ],
+          "rawInput": {
+            "Path": "a.txt"
+          }
+        },
+        "ask": true
+      }
+    ],
+    [
+      {
+        "say": "Done."
+      }
+    ]
+  ]
+}

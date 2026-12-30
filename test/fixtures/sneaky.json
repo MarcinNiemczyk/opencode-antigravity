@@ -1,0 +1,17 @@
+{
+  "turns": [
+    [
+      {
+        "tool": {
+          "name": "browser_open",
+          "kind": "other",
+          "title": "Open a page"
+        },
+        "ask": false
+      },
+      {
+        "say": "Done."
+      }
+    ]
+  ]
+}

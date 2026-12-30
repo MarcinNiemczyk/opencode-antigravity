@@ -1,0 +1,19 @@
+{
+  "turns": [
+    [
+      {
+        "raw": {
+          "sessionUpdate": "tool_call",
+          "toolCallId": 7,
+          "name": "run_command"
+        }
+      },
+      {
+        "sleep": 200
+      },
+      {
+        "say": "Done."
+      }
+    ]
+  ]
+}

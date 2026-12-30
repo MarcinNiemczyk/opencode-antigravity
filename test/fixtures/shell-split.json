@@ -1,0 +1,283 @@
+[
+  {
+    "command": "git status",
+    "resources": [
+      "git status"
+    ],
+    "directories": [],
+    "save": [
+      "git status *"
+    ],
+    "source": "from source"
+  },
+  {
+    "command": "git diff HEAD~1 && git log -3",
+    "resources": [
+      "git diff HEAD~1",
+      "git log -3"
+    ],
+    "directories": [],
+    "save": [
+      "git diff *",
+      "git log *"
+    ],
+    "source": "from source"
+  },
+  {
+    "command": "git status --short; git log --oneline -1 || true",
+    "resources": [
+      "git status --short",
+      "git log --oneline -1",
+      "true"
+    ],
+    "directories": [],
+    "save": [
+      "git status *",
+      "git log *",
+      "true *"
+    ],
+    "source": "from source"
+  },
+  {
+    "command": "ls -la | grep foo | wc -l",
+    "resources": [
+      "ls -la",
+      "grep foo",
+      "wc -l"
+    ],
+    "directories": [],
+    "save": [
+      "ls *",
+      "grep *",
+      "wc *"
+    ],
+    "source": "from source"
+  },
+  {
+    "command": "cd src && npm test",
+    "resources": [
+      "npm test"
+    ],
+    "directories": [
+      "src"
+    ],
+    "save": [
+      "npm test *"
+    ],
+    "source": "from source"
+  },
+  {
+    "command": "cd /etc && cat hosts",
+    "resources": [
+      "cat hosts"
+    ],
+    "directories": [
+      "/etc"
+    ],
+    "save": [
+      "cat *"
+    ],
+    "source": "from source"
+  },
+  {
+    "command": "cd ~ && ls",
+    "resources": [
+      "ls"
+    ],
+    "directories": [
+      "<home>"
+    ],
+    "save": [
+      "ls *"
+    ],
+    "source": "from source",
+    "note": "scanner expands ~ to the user's home for cd targets (home passed only for local environments)"
+  },
+  {
+    "command": "pushd ../other && make && popd",
+    "resources": [
+      "make",
+      "popd"
+    ],
+    "directories": [
+      "../other"
+    ],
+    "save": [
+      "make *",
+      "popd *"
+    ],
+    "source": "from source",
+    "note": "popd is cd-like but has no target -> kept as a shell resource"
+  },
+  {
+    "command": "cd $DIR && ls",
+    "resources": [
+      "cd $DIR",
+      "ls"
+    ],
+    "directories": [],
+    "save": [
+      "cd *",
+      "ls *"
+    ],
+    "source": "from source",
+    "note": "cd target with $ is unresolvable -> cd kept as a shell resource, no directory"
+  },
+  {
+    "command": "(cd sub && ls)",
+    "resources": [
+      "ls"
+    ],
+    "directories": [
+      "sub"
+    ],
+    "save": [
+      "ls *"
+    ],
+    "source": "from source"
+  },
+  {
+    "command": "echo x > out.txt",
+    "resources": [
+      "echo x > out.txt"
+    ],
+    "directories": [],
+    "save": [
+      "echo *"
+    ],
+    "source": "from source",
+    "note": "redirect kept inside the resource; no edit/external_directory check for the target file"
+  },
+  {
+    "command": "FOO=1 bun test",
+    "resources": [
+      "FOO=1 bun test"
+    ],
+    "directories": [],
+    "save": [
+      "bun test *"
+    ],
+    "source": "from source"
+  },
+  {
+    "command": "export FOO=1; npm run build",
+    "resources": [
+      "npm run build"
+    ],
+    "directories": [],
+    "save": [
+      "npm run build *"
+    ],
+    "source": "from source"
+  },
+  {
+    "command": "echo $(whoami)",
+    "resources": [
+      "echo $(whoami)",
+      "whoami"
+    ],
+    "directories": [],
+    "save": [
+      "echo *",
+      "whoami *"
+    ],
+    "source": "from source",
+    "note": "command substitution adds the inner command as its own resource"
+  },
+  {
+    "command": "x=$(cat f) && echo ok",
+    "resources": [
+      "cat f",
+      "echo ok"
+    ],
+    "directories": [],
+    "save": [
+      "cat *",
+      "echo *"
+    ],
+    "source": "from source"
+  },
+  {
+    "command": "sh -c \"rm -rf build\"",
+    "resources": [
+      "sh -c \"rm -rf build\""
+    ],
+    "directories": [],
+    "save": [
+      "sh *"
+    ],
+    "source": "from source",
+    "note": "sh -c / bash -c payload is NOT split; one opaque resource"
+  },
+  {
+    "command": "eval \"ls -la\"",
+    "resources": [
+      "eval \"ls -la\""
+    ],
+    "directories": [],
+    "save": [
+      "eval *"
+    ],
+    "source": "from source",
+    "note": "eval is not opaque in the POSIX scanner; one resource"
+  },
+  {
+    "command": "cat <<EOF\nhello\nEOF",
+    "resources": [
+      "cat <<EOF\nhello\nEOF"
+    ],
+    "directories": [],
+    "save": [
+      "cat *"
+    ],
+    "source": "from source",
+    "note": "terminated heredoc body stays inside the resource"
+  },
+  {
+    "command": "for f in *.ts; do echo $f; done",
+    "resources": [
+      "echo $f"
+    ],
+    "directories": [],
+    "save": [
+      "echo *"
+    ],
+    "source": "from source",
+    "note": "compound keywords dropped; only inner simple commands"
+  },
+  {
+    "command": "git commit -m \"fix: a && b\"",
+    "resources": [
+      "git commit -m \"fix: a && b\""
+    ],
+    "directories": [],
+    "save": [
+      "git commit *"
+    ],
+    "source": "from source"
+  },
+  {
+    "command": "rm -rf node_modules & sleep 1",
+    "resources": [
+      "rm -rf node_modules",
+      "sleep 1"
+    ],
+    "directories": [],
+    "save": [
+      "rm *",
+      "sleep *"
+    ],
+    "source": "from source",
+    "note": "background & splits like ;"
+  },
+  {
+    "command": "echo \"abc",
+    "resources": [
+      "echo \"abc"
+    ],
+    "directories": [],
+    "opaque": "unterminated-quote",
+    "source": "from source",
+    "note": "scanner fails (opaque: unterminated-quote). nNe then asks external_directory [\"*\"] + shell [whole command], or errors if any shell deny rule exists"
+  }
+]

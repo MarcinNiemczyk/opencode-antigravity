@@ -9,6 +9,9 @@ const TEMPLATE = /\.(?:example|sample|template)$/i
 
 export const SCAN_LIMIT = 100_000
 
+/** Whether a file name is secret-shaped (.env, keys, credentials), not counting templates like .env.example. */
+export const isSecret = (name: string) => SECRET.test(name) && !TEMPLATE.test(name)
+
 const traversable = (dir: string) => access(dir, constants.X_OK).then(() => true, () => false)
 
 /**
@@ -32,7 +35,7 @@ export async function secretFiles(roots: readonly string[], limit = SCAN_LIMIT) 
       entries.map(async (entry) => {
         const file = path.join(dir, entry.name)
         if (entry.isDirectory()) return SKIP.has(entry.name) ? undefined : walk(file)
-        if (!SECRET.test(entry.name) || TEMPLATE.test(entry.name)) return
+        if (!isSecret(entry.name)) return
         found.add(file)
         if (!entry.isSymbolicLink()) return
         const target = await realpath(file).catch(() => undefined)

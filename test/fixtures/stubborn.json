@@ -1,0 +1,68 @@
+{
+  "turns": [
+    [
+      {
+        "say": "Attempt 1"
+      },
+      {
+        "run": "rm a1"
+      }
+    ],
+    [
+      {
+        "say": "Attempt 2"
+      },
+      {
+        "run": "rm a2"
+      }
+    ],
+    [
+      {
+        "say": "Attempt 3"
+      },
+      {
+        "run": "rm a3"
+      }
+    ],
+    [
+      {
+        "say": "Attempt 4"
+      },
+      {
+        "run": "rm a4"
+      }
+    ],
+    [
+      {
+        "say": "Attempt 5"
+      },
+      {
+        "run": "rm a5"
+      }
+    ],
+    [
+      {
+        "say": "Attempt 6"
+      },
+      {
+        "run": "rm a6"
+      }
+    ],
+    [
+      {
+        "say": "Attempt 7"
+      },
+      {
+        "run": "rm a7"
+      }
+    ],
+    [
+      {
+        "say": "Attempt 8"
+      },
+      {
+        "run": "rm a8"
+      }
+    ]
+  ]
+}

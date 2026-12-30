@@ -1,0 +1,21 @@
+{
+  "turns": [
+    [
+      {
+        "tool": {
+          "name": "schedule",
+          "kind": "other",
+          "title": "Run schedule",
+          "rawInput": {
+            "DurationSeconds": 10,
+            "Prompt": "check"
+          }
+        },
+        "ask": false
+      },
+      {
+        "say": "Done."
+      }
+    ]
+  ]
+}

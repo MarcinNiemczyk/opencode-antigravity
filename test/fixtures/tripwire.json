@@ -1,0 +1,13 @@
+{
+  "turns": [
+    [
+      {
+        "run": "rm -rf build",
+        "ask": false
+      },
+      {
+        "say": "Removed build."
+      }
+    ]
+  ]
+}

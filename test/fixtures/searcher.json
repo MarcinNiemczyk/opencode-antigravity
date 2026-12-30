@@ -1,0 +1,21 @@
+{
+  "turns": [
+    [
+      {
+        "tool": {
+          "name": "grep_search",
+          "kind": "search",
+          "title": "Search",
+          "rawInput": {
+            "SearchPath": ".",
+            "Query": "x"
+          }
+        },
+        "ask": false
+      },
+      {
+        "say": "Done."
+      }
+    ]
+  ]
+}
