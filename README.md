@@ -16,10 +16,10 @@ Your agent gets a `gemini` tool. It hands a whole task to Gemini in Google's own
 
 ## Install
 
-You need OpenCode 2.4.3 or newer and the [Antigravity CLI](https://antigravity.google/docs/cli/install). Run `agy` once to sign in. Clone this repo, run `bun install` and `bun run build` in it, then add its absolute path to `~/.config/opencode/opencode.json`:
+You need OpenCode 2.4.3 or newer and the [Antigravity CLI](https://antigravity.google/docs/cli/install). Run `agy` once to sign in, then add the plugin to `~/.config/opencode/opencode.json`:
 
 ```json
-{ "plugins": ["/path/to/opencode-antigravity"] }
+{ "plugins": ["git+https://github.com/MarcinNiemczyk/opencode-antigravity.git#main"] }
 ```
 
 Runs use your plan's quota. If you turned on AI credits in Antigravity, a run past your quota can spend them.
@@ -32,7 +32,7 @@ On Google AI Ultra, OpenCode is adding its own Google sign-in ([anomalyco/openco
 {
   "plugins": [
     {
-      "package": "/path/to/opencode-antigravity",
+      "package": "git+https://github.com/MarcinNiemczyk/opencode-antigravity.git#main",
       "options": { "model": "gemini-4-carbon", "effort": "medium" }
     }
   ]
@@ -82,10 +82,9 @@ Google's [Terms of Service](https://antigravity.google/terms) (section 6) and [F
 bun install
 bun test
 bunx tsc --noEmit
-bun run build
 ```
 
-To try a change, run `bun run build` and restart OpenCode.
+There is no build: OpenCode loads `src/index.ts` directly. Don't add a `build`, `prepare` or `prepack` script, because OpenCode then tries to build the package on install, and that fails. To try a change, point the `plugins` entry at your checkout's absolute path and restart OpenCode. Installs that follow `#main` pick up new commits on their own.
 
 ## License
 
