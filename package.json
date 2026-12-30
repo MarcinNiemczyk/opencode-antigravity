@@ -13,10 +13,10 @@
   },
   "bugs": "https://github.com/MarcinNiemczyk/opencode-antigravity/issues",
   "exports": {
-    ".": "./dist/index.js"
+    ".": "./src/index.ts"
   },
   "files": [
-    "dist"
+    "src"
   ],
   "keywords": [
     "opencode",
@@ -30,7 +30,6 @@
     "opencode": ">=2.4.3"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
     "check": "tsc --noEmit",
     "test": "bun test"
   },
